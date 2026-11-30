@@ -1,0 +1,28 @@
+{
+  "patients": 721,
+  "events": 251,
+  "folds": 5,
+  "seed": 123,
+  "alphas": [
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0,
+    100000.0
+  ],
+  "probe_selection": "3 inner folds on outer training frozen features; not encoder cross-fitting",
+  "teacher_sources": "existing outer-validation-selected dot/PAMT checkpoints; exploratory only",
+  "temporal_epochs": [
+    5,
+    30
+  ],
+  "initialization": "new pathology diagnostic trajectory; no teacher/student initialization",
+  "transfer": "CT413 Ridge to training-standardized PA/fusion risks, target MSE selection",
+  "alignment_descriptors": [
+    "pamt_loss",
+    "mean_cosine",
+    "max_cosine",
+    "attention_entropy"
+  ]
+}
