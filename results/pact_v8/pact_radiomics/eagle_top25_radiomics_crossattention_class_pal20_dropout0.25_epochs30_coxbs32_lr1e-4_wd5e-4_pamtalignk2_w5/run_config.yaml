@@ -1,0 +1,893 @@
+adaptation: PyTorch; Adam; mini-batches/merged tail; Breslow ties; validation C-index
+  selection
+alignment_location: projected PA queries and CT group tokens before MHA
+alignment_similarity: raw dot product; temperature=1
+alignment_target: per-query topK CT groups; unnormalized target sum=K
+alignment_topk: 2
+alignment_weight: 5.0
+attention_direction: pathology queries; Radiomics group keys and values
+attention_dropout: 0.25
+attention_heads: 1
+attention_pool: learned attention over 25 cross-attention outputs
+batch_size: 32
+checkpoint_root: /home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4_pamtalignk2_w5
+cohort_csv: /home/gly001/cqj/pa_ct_surv/data/pact_v8/eagle_top25/all_label_roi64.csv
+cohort_sha256: 3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72
+cox_batch_size: 32
+device: cpu
+dropout: 0.25
+feature_file: /home/gly001/cqj/data/lung_cancer/ct/radiomics/features_filtered.csv
+feature_names:
+- log-sigma-1-0-mm-3D_firstorder_10Percentile
+- log-sigma-1-0-mm-3D_firstorder_90Percentile
+- log-sigma-1-0-mm-3D_firstorder_Kurtosis
+- log-sigma-1-0-mm-3D_firstorder_Maximum
+- log-sigma-1-0-mm-3D_firstorder_Mean
+- log-sigma-1-0-mm-3D_firstorder_Median
+- log-sigma-1-0-mm-3D_firstorder_Minimum
+- log-sigma-1-0-mm-3D_firstorder_Range
+- log-sigma-1-0-mm-3D_firstorder_Skewness
+- log-sigma-1-0-mm-3D_glcm_ClusterProminence
+- log-sigma-1-0-mm-3D_glcm_ClusterShade
+- log-sigma-1-0-mm-3D_glcm_Contrast
+- log-sigma-1-0-mm-3D_glcm_Correlation
+- log-sigma-1-0-mm-3D_glcm_Idmn
+- log-sigma-1-0-mm-3D_glcm_Imc1
+- log-sigma-1-0-mm-3D_glcm_Imc2
+- log-sigma-1-0-mm-3D_glcm_InverseVariance
+- log-sigma-1-0-mm-3D_glcm_JointEnergy
+- log-sigma-1-0-mm-3D_glcm_MCC
+- log-sigma-1-0-mm-3D_gldm_DependenceEntropy
+- log-sigma-1-0-mm-3D_gldm_DependenceVariance
+- log-sigma-1-0-mm-3D_gldm_LargeDependenceHighGrayLevelEmphasis
+- log-sigma-1-0-mm-3D_gldm_LargeDependenceLowGrayLevelEmphasis
+- log-sigma-1-0-mm-3D_gldm_SmallDependenceHighGrayLevelEmphasis
+- log-sigma-1-0-mm-3D_gldm_SmallDependenceLowGrayLevelEmphasis
+- log-sigma-1-0-mm-3D_glrlm_GrayLevelNonUniformityNormalized
+- log-sigma-1-0-mm-3D_glrlm_LongRunHighGrayLevelEmphasis
+- log-sigma-1-0-mm-3D_glrlm_LongRunLowGrayLevelEmphasis
+- log-sigma-1-0-mm-3D_glrlm_LowGrayLevelRunEmphasis
+- log-sigma-1-0-mm-3D_glrlm_RunEntropy
+- log-sigma-1-0-mm-3D_glszm_GrayLevelVariance
+- log-sigma-1-0-mm-3D_glszm_HighGrayLevelZoneEmphasis
+- log-sigma-1-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis
+- log-sigma-1-0-mm-3D_glszm_LargeAreaLowGrayLevelEmphasis
+- log-sigma-1-0-mm-3D_glszm_LowGrayLevelZoneEmphasis
+- log-sigma-1-0-mm-3D_glszm_SmallAreaEmphasis
+- log-sigma-1-0-mm-3D_glszm_ZoneEntropy
+- log-sigma-1-0-mm-3D_glszm_ZonePercentage
+- log-sigma-1-0-mm-3D_ngtdm_Complexity
+- log-sigma-1-0-mm-3D_ngtdm_Strength
+- log-sigma-2-0-mm-3D_firstorder_90Percentile
+- log-sigma-2-0-mm-3D_firstorder_Kurtosis
+- log-sigma-2-0-mm-3D_firstorder_Maximum
+- log-sigma-2-0-mm-3D_firstorder_Minimum
+- log-sigma-2-0-mm-3D_firstorder_Range
+- log-sigma-2-0-mm-3D_firstorder_RobustMeanAbsoluteDeviation
+- log-sigma-2-0-mm-3D_firstorder_Skewness
+- log-sigma-2-0-mm-3D_glcm_ClusterProminence
+- log-sigma-2-0-mm-3D_glcm_ClusterShade
+- log-sigma-2-0-mm-3D_glcm_Correlation
+- log-sigma-2-0-mm-3D_glcm_DifferenceVariance
+- log-sigma-2-0-mm-3D_glcm_Idmn
+- log-sigma-2-0-mm-3D_glcm_Imc1
+- log-sigma-2-0-mm-3D_glcm_Imc2
+- log-sigma-2-0-mm-3D_glcm_InverseVariance
+- log-sigma-2-0-mm-3D_glcm_JointEnergy
+- log-sigma-2-0-mm-3D_glcm_MCC
+- log-sigma-2-0-mm-3D_gldm_DependenceEntropy
+- log-sigma-2-0-mm-3D_gldm_DependenceVariance
+- log-sigma-2-0-mm-3D_gldm_HighGrayLevelEmphasis
+- log-sigma-2-0-mm-3D_gldm_LargeDependenceHighGrayLevelEmphasis
+- log-sigma-2-0-mm-3D_gldm_LargeDependenceLowGrayLevelEmphasis
+- log-sigma-2-0-mm-3D_gldm_SmallDependenceHighGrayLevelEmphasis
+- log-sigma-2-0-mm-3D_gldm_SmallDependenceLowGrayLevelEmphasis
+- log-sigma-2-0-mm-3D_glrlm_LongRunHighGrayLevelEmphasis
+- log-sigma-2-0-mm-3D_glrlm_LongRunLowGrayLevelEmphasis
+- log-sigma-2-0-mm-3D_glrlm_LowGrayLevelRunEmphasis
+- log-sigma-2-0-mm-3D_glrlm_RunEntropy
+- log-sigma-2-0-mm-3D_glszm_GrayLevelVariance
+- log-sigma-2-0-mm-3D_glszm_HighGrayLevelZoneEmphasis
+- log-sigma-2-0-mm-3D_glszm_LargeAreaLowGrayLevelEmphasis
+- log-sigma-2-0-mm-3D_glszm_LowGrayLevelZoneEmphasis
+- log-sigma-2-0-mm-3D_glszm_SmallAreaEmphasis
+- log-sigma-2-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis
+- log-sigma-2-0-mm-3D_glszm_ZoneEntropy
+- log-sigma-2-0-mm-3D_glszm_ZonePercentage
+- log-sigma-2-0-mm-3D_ngtdm_Complexity
+- log-sigma-2-0-mm-3D_ngtdm_Strength
+- log-sigma-3-0-mm-3D_firstorder_90Percentile
+- log-sigma-3-0-mm-3D_firstorder_Energy
+- log-sigma-3-0-mm-3D_firstorder_Kurtosis
+- log-sigma-3-0-mm-3D_firstorder_Maximum
+- log-sigma-3-0-mm-3D_firstorder_Median
+- log-sigma-3-0-mm-3D_firstorder_Minimum
+- log-sigma-3-0-mm-3D_firstorder_Range
+- log-sigma-3-0-mm-3D_firstorder_RootMeanSquared
+- log-sigma-3-0-mm-3D_firstorder_Skewness
+- log-sigma-3-0-mm-3D_glcm_ClusterProminence
+- log-sigma-3-0-mm-3D_glcm_ClusterShade
+- log-sigma-3-0-mm-3D_glcm_Correlation
+- log-sigma-3-0-mm-3D_glcm_DifferenceAverage
+- log-sigma-3-0-mm-3D_glcm_Idmn
+- log-sigma-3-0-mm-3D_glcm_Imc1
+- log-sigma-3-0-mm-3D_glcm_Imc2
+- log-sigma-3-0-mm-3D_glcm_InverseVariance
+- log-sigma-3-0-mm-3D_glcm_MaximumProbability
+- log-sigma-3-0-mm-3D_glcm_SumAverage
+- log-sigma-3-0-mm-3D_gldm_DependenceEntropy
+- log-sigma-3-0-mm-3D_gldm_DependenceVariance
+- log-sigma-3-0-mm-3D_gldm_LargeDependenceHighGrayLevelEmphasis
+- log-sigma-3-0-mm-3D_gldm_LargeDependenceLowGrayLevelEmphasis
+- log-sigma-3-0-mm-3D_gldm_SmallDependenceHighGrayLevelEmphasis
+- log-sigma-3-0-mm-3D_gldm_SmallDependenceLowGrayLevelEmphasis
+- log-sigma-3-0-mm-3D_glrlm_GrayLevelNonUniformityNormalized
+- log-sigma-3-0-mm-3D_glrlm_LongRunHighGrayLevelEmphasis
+- log-sigma-3-0-mm-3D_glrlm_LowGrayLevelRunEmphasis
+- log-sigma-3-0-mm-3D_glrlm_RunEntropy
+- log-sigma-3-0-mm-3D_glrlm_RunPercentage
+- log-sigma-3-0-mm-3D_glrlm_ShortRunHighGrayLevelEmphasis
+- log-sigma-3-0-mm-3D_glszm_GrayLevelNonUniformityNormalized
+- log-sigma-3-0-mm-3D_glszm_GrayLevelVariance
+- log-sigma-3-0-mm-3D_glszm_HighGrayLevelZoneEmphasis
+- log-sigma-3-0-mm-3D_glszm_LargeAreaHighGrayLevelEmphasis
+- log-sigma-3-0-mm-3D_glszm_LargeAreaLowGrayLevelEmphasis
+- log-sigma-3-0-mm-3D_glszm_LowGrayLevelZoneEmphasis
+- log-sigma-3-0-mm-3D_glszm_SizeZoneNonUniformity
+- log-sigma-3-0-mm-3D_glszm_SizeZoneNonUniformityNormalized
+- log-sigma-3-0-mm-3D_glszm_SmallAreaHighGrayLevelEmphasis
+- log-sigma-3-0-mm-3D_glszm_SmallAreaLowGrayLevelEmphasis
+- log-sigma-3-0-mm-3D_glszm_ZoneEntropy
+- log-sigma-3-0-mm-3D_glszm_ZonePercentage
+- log-sigma-3-0-mm-3D_ngtdm_Complexity
+- log-sigma-3-0-mm-3D_ngtdm_Contrast
+- log-sigma-3-0-mm-3D_ngtdm_Strength
+- original_firstorder_Maximum
+- original_firstorder_Minimum
+- original_firstorder_Range
+- original_glcm_ClusterShade
+- original_glcm_Imc1
+- original_glcm_Imc2
+- original_glcm_InverseVariance
+- original_glcm_MCC
+- original_gldm_DependenceEntropy
+- original_gldm_DependenceVariance
+- original_gldm_LargeDependenceHighGrayLevelEmphasis
+- original_gldm_LargeDependenceLowGrayLevelEmphasis
+- original_gldm_SmallDependenceEmphasis
+- original_gldm_SmallDependenceHighGrayLevelEmphasis
+- original_glrlm_LongRunLowGrayLevelEmphasis
+- original_glrlm_RunEntropy
+- original_glszm_GrayLevelNonUniformityNormalized
+- original_glszm_GrayLevelVariance
+- original_glszm_LargeAreaLowGrayLevelEmphasis
+- original_glszm_SmallAreaEmphasis
+- original_glszm_SmallAreaHighGrayLevelEmphasis
+- original_glszm_SmallAreaLowGrayLevelEmphasis
+- original_glszm_ZoneEntropy
+- original_ngtdm_Complexity
+- original_ngtdm_Contrast
+- original_shape_Elongation
+- original_shape_Flatness
+- original_shape_LeastAxisLength
+- original_shape_MajorAxisLength
+- original_shape_Sphericity
+- original_shape_SurfaceVolumeRatio
+- wavelet-HHH_firstorder_InterquartileRange
+- wavelet-HHH_firstorder_Kurtosis
+- wavelet-HHH_firstorder_Maximum
+- wavelet-HHH_firstorder_Mean
+- wavelet-HHH_firstorder_Median
+- wavelet-HHH_firstorder_Minimum
+- wavelet-HHH_firstorder_Range
+- wavelet-HHH_firstorder_Skewness
+- wavelet-HHH_glcm_ClusterShade
+- wavelet-HHH_glcm_Correlation
+- wavelet-HHH_glcm_Idn
+- wavelet-HHH_glcm_Imc1
+- wavelet-HHH_glcm_Imc2
+- wavelet-HHH_glcm_InverseVariance
+- wavelet-HHH_glcm_JointAverage
+- wavelet-HHH_glcm_MCC
+- wavelet-HHH_gldm_DependenceEntropy
+- wavelet-HHH_gldm_DependenceNonUniformityNormalized
+- wavelet-HHH_gldm_DependenceVariance
+- wavelet-HHH_gldm_SmallDependenceEmphasis
+- wavelet-HHH_gldm_SmallDependenceHighGrayLevelEmphasis
+- wavelet-HHH_gldm_SmallDependenceLowGrayLevelEmphasis
+- wavelet-HHH_glrlm_GrayLevelVariance
+- wavelet-HHH_glrlm_LowGrayLevelRunEmphasis
+- wavelet-HHH_glrlm_RunEntropy
+- wavelet-HHH_glrlm_RunVariance
+- wavelet-HHH_glrlm_ShortRunEmphasis
+- wavelet-HHH_glszm_GrayLevelVariance
+- wavelet-HHH_glszm_HighGrayLevelZoneEmphasis
+- wavelet-HHH_glszm_SizeZoneNonUniformityNormalized
+- wavelet-HHH_glszm_ZoneEntropy
+- wavelet-HHH_glszm_ZonePercentage
+- wavelet-HHH_ngtdm_Complexity
+- wavelet-HHH_ngtdm_Strength
+- wavelet-HHL_firstorder_InterquartileRange
+- wavelet-HHL_firstorder_Kurtosis
+- wavelet-HHL_firstorder_Maximum
+- wavelet-HHL_firstorder_Mean
+- wavelet-HHL_firstorder_Median
+- wavelet-HHL_firstorder_Minimum
+- wavelet-HHL_firstorder_Range
+- wavelet-HHL_firstorder_Skewness
+- wavelet-HHL_glcm_ClusterShade
+- wavelet-HHL_glcm_Contrast
+- wavelet-HHL_glcm_Correlation
+- wavelet-HHL_glcm_Idn
+- wavelet-HHL_glcm_Imc1
+- wavelet-HHL_glcm_Imc2
+- wavelet-HHL_glcm_MCC
+- wavelet-HHL_gldm_DependenceEntropy
+- wavelet-HHL_gldm_DependenceVariance
+- wavelet-HHL_gldm_LargeDependenceLowGrayLevelEmphasis
+- wavelet-HHL_glrlm_LongRunHighGrayLevelEmphasis
+- wavelet-HHL_glrlm_LongRunLowGrayLevelEmphasis
+- wavelet-HHL_glrlm_RunEntropy
+- wavelet-HHL_glszm_GrayLevelNonUniformityNormalized
+- wavelet-HHL_glszm_GrayLevelVariance
+- wavelet-HHL_glszm_LargeAreaLowGrayLevelEmphasis
+- wavelet-HHL_glszm_SizeZoneNonUniformityNormalized
+- wavelet-HHL_glszm_ZoneEntropy
+- wavelet-HHL_glszm_ZonePercentage
+- wavelet-HHL_ngtdm_Complexity
+- wavelet-HHL_ngtdm_Contrast
+- wavelet-HHL_ngtdm_Strength
+- wavelet-HLH_firstorder_InterquartileRange
+- wavelet-HLH_firstorder_Kurtosis
+- wavelet-HLH_firstorder_Maximum
+- wavelet-HLH_firstorder_Mean
+- wavelet-HLH_firstorder_Median
+- wavelet-HLH_firstorder_Range
+- wavelet-HLH_firstorder_Skewness
+- wavelet-HLH_glcm_ClusterShade
+- wavelet-HLH_glcm_Contrast
+- wavelet-HLH_glcm_Correlation
+- wavelet-HLH_glcm_Idn
+- wavelet-HLH_glcm_Imc1
+- wavelet-HLH_glcm_Imc2
+- wavelet-HLH_glcm_MCC
+- wavelet-HLH_gldm_DependenceEntropy
+- wavelet-HLH_gldm_DependenceNonUniformityNormalized
+- wavelet-HLH_gldm_DependenceVariance
+- wavelet-HLH_gldm_LargeDependenceLowGrayLevelEmphasis
+- wavelet-HLH_gldm_SmallDependenceLowGrayLevelEmphasis
+- wavelet-HLH_glrlm_LongRunHighGrayLevelEmphasis
+- wavelet-HLH_glrlm_LongRunLowGrayLevelEmphasis
+- wavelet-HLH_glrlm_RunEntropy
+- wavelet-HLH_glszm_GrayLevelNonUniformityNormalized
+- wavelet-HLH_glszm_GrayLevelVariance
+- wavelet-HLH_glszm_LargeAreaLowGrayLevelEmphasis
+- wavelet-HLH_glszm_SizeZoneNonUniformityNormalized
+- wavelet-HLH_glszm_ZoneEntropy
+- wavelet-HLH_glszm_ZonePercentage
+- wavelet-HLH_ngtdm_Complexity
+- wavelet-HLH_ngtdm_Strength
+- wavelet-HLL_firstorder_10Percentile
+- wavelet-HLL_firstorder_90Percentile
+- wavelet-HLL_firstorder_Energy
+- wavelet-HLL_firstorder_Kurtosis
+- wavelet-HLL_firstorder_Maximum
+- wavelet-HLL_firstorder_Mean
+- wavelet-HLL_firstorder_Median
+- wavelet-HLL_firstorder_Range
+- wavelet-HLL_firstorder_Skewness
+- wavelet-HLL_glcm_ClusterProminence
+- wavelet-HLL_glcm_ClusterShade
+- wavelet-HLL_glcm_Contrast
+- wavelet-HLL_glcm_Correlation
+- wavelet-HLL_glcm_Idmn
+- wavelet-HLL_glcm_Imc1
+- wavelet-HLL_glcm_Imc2
+- wavelet-HLL_glcm_MCC
+- wavelet-HLL_glcm_MaximumProbability
+- wavelet-HLL_gldm_DependenceEntropy
+- wavelet-HLL_gldm_DependenceVariance
+- wavelet-HLL_gldm_LargeDependenceHighGrayLevelEmphasis
+- wavelet-HLL_gldm_LargeDependenceLowGrayLevelEmphasis
+- wavelet-HLL_gldm_LowGrayLevelEmphasis
+- wavelet-HLL_gldm_SmallDependenceHighGrayLevelEmphasis
+- wavelet-HLL_gldm_SmallDependenceLowGrayLevelEmphasis
+- wavelet-HLL_glrlm_ShortRunHighGrayLevelEmphasis
+- wavelet-HLL_glszm_GrayLevelNonUniformityNormalized
+- wavelet-HLL_glszm_GrayLevelVariance
+- wavelet-HLL_glszm_LargeAreaLowGrayLevelEmphasis
+- wavelet-HLL_glszm_SmallAreaEmphasis
+- wavelet-HLL_glszm_ZoneEntropy
+- wavelet-HLL_ngtdm_Complexity
+- wavelet-HLL_ngtdm_Contrast
+- wavelet-HLL_ngtdm_Strength
+- wavelet-LHH_firstorder_Kurtosis
+- wavelet-LHH_firstorder_Maximum
+- wavelet-LHH_firstorder_Mean
+- wavelet-LHH_firstorder_Median
+- wavelet-LHH_firstorder_Minimum
+- wavelet-LHH_firstorder_Range
+- wavelet-LHH_firstorder_Skewness
+- wavelet-LHH_glcm_ClusterShade
+- wavelet-LHH_glcm_Correlation
+- wavelet-LHH_glcm_Idn
+- wavelet-LHH_glcm_Imc1
+- wavelet-LHH_glcm_Imc2
+- wavelet-LHH_glcm_MCC
+- wavelet-LHH_glcm_MaximumProbability
+- wavelet-LHH_gldm_DependenceEntropy
+- wavelet-LHH_gldm_DependenceVariance
+- wavelet-LHH_gldm_LargeDependenceHighGrayLevelEmphasis
+- wavelet-LHH_gldm_LargeDependenceLowGrayLevelEmphasis
+- wavelet-LHH_gldm_SmallDependenceEmphasis
+- wavelet-LHH_gldm_SmallDependenceLowGrayLevelEmphasis
+- wavelet-LHH_glrlm_GrayLevelNonUniformityNormalized
+- wavelet-LHH_glrlm_LongRunHighGrayLevelEmphasis
+- wavelet-LHH_glrlm_LongRunLowGrayLevelEmphasis
+- wavelet-LHH_glrlm_RunEntropy
+- wavelet-LHH_glszm_GrayLevelNonUniformityNormalized
+- wavelet-LHH_glszm_GrayLevelVariance
+- wavelet-LHH_glszm_LargeAreaLowGrayLevelEmphasis
+- wavelet-LHH_glszm_SizeZoneNonUniformityNormalized
+- wavelet-LHH_glszm_ZoneEntropy
+- wavelet-LHH_ngtdm_Complexity
+- wavelet-LHH_ngtdm_Contrast
+- wavelet-LHH_ngtdm_Strength
+- wavelet-LHL_firstorder_90Percentile
+- wavelet-LHL_firstorder_Kurtosis
+- wavelet-LHL_firstorder_Maximum
+- wavelet-LHL_firstorder_Mean
+- wavelet-LHL_firstorder_Median
+- wavelet-LHL_firstorder_Range
+- wavelet-LHL_firstorder_Skewness
+- wavelet-LHL_glcm_ClusterProminence
+- wavelet-LHL_glcm_ClusterShade
+- wavelet-LHL_glcm_Contrast
+- wavelet-LHL_glcm_Correlation
+- wavelet-LHL_glcm_Idmn
+- wavelet-LHL_glcm_Imc1
+- wavelet-LHL_glcm_Imc2
+- wavelet-LHL_glcm_MCC
+- wavelet-LHL_glcm_MaximumProbability
+- wavelet-LHL_gldm_DependenceEntropy
+- wavelet-LHL_gldm_DependenceVariance
+- wavelet-LHL_gldm_LargeDependenceHighGrayLevelEmphasis
+- wavelet-LHL_gldm_LargeDependenceLowGrayLevelEmphasis
+- wavelet-LHL_gldm_SmallDependenceEmphasis
+- wavelet-LHL_gldm_SmallDependenceHighGrayLevelEmphasis
+- wavelet-LHL_gldm_SmallDependenceLowGrayLevelEmphasis
+- wavelet-LHL_glrlm_LongRunHighGrayLevelEmphasis
+- wavelet-LHL_glrlm_ShortRunHighGrayLevelEmphasis
+- wavelet-LHL_glszm_GrayLevelNonUniformityNormalized
+- wavelet-LHL_glszm_GrayLevelVariance
+- wavelet-LHL_glszm_LargeAreaHighGrayLevelEmphasis
+- wavelet-LHL_glszm_LargeAreaLowGrayLevelEmphasis
+- wavelet-LHL_glszm_SizeZoneNonUniformityNormalized
+- wavelet-LHL_glszm_ZoneEntropy
+- wavelet-LHL_ngtdm_Complexity
+- wavelet-LHL_ngtdm_Contrast
+- wavelet-LHL_ngtdm_Strength
+- wavelet-LLH_firstorder_10Percentile
+- wavelet-LLH_firstorder_90Percentile
+- wavelet-LLH_firstorder_Energy
+- wavelet-LLH_firstorder_Kurtosis
+- wavelet-LLH_firstorder_Maximum
+- wavelet-LLH_firstorder_Mean
+- wavelet-LLH_firstorder_Median
+- wavelet-LLH_firstorder_Range
+- wavelet-LLH_firstorder_Skewness
+- wavelet-LLH_glcm_ClusterShade
+- wavelet-LLH_glcm_Correlation
+- wavelet-LLH_glcm_DifferenceVariance
+- wavelet-LLH_glcm_Idmn
+- wavelet-LLH_glcm_Imc1
+- wavelet-LLH_glcm_Imc2
+- wavelet-LLH_glcm_JointAverage
+- wavelet-LLH_glcm_MCC
+- wavelet-LLH_glcm_MaximumProbability
+- wavelet-LLH_gldm_DependenceEntropy
+- wavelet-LLH_gldm_DependenceVariance
+- wavelet-LLH_gldm_LargeDependenceHighGrayLevelEmphasis
+- wavelet-LLH_gldm_LargeDependenceLowGrayLevelEmphasis
+- wavelet-LLH_gldm_LowGrayLevelEmphasis
+- wavelet-LLH_gldm_SmallDependenceHighGrayLevelEmphasis
+- wavelet-LLH_gldm_SmallDependenceLowGrayLevelEmphasis
+- wavelet-LLH_glrlm_LongRunHighGrayLevelEmphasis
+- wavelet-LLH_glszm_GrayLevelVariance
+- wavelet-LLH_glszm_LargeAreaHighGrayLevelEmphasis
+- wavelet-LLH_glszm_LargeAreaLowGrayLevelEmphasis
+- wavelet-LLH_glszm_SizeZoneNonUniformityNormalized
+- wavelet-LLH_glszm_ZoneEntropy
+- wavelet-LLH_glszm_ZonePercentage
+- wavelet-LLH_ngtdm_Complexity
+- wavelet-LLH_ngtdm_Strength
+- wavelet-LLL_firstorder_10Percentile
+- wavelet-LLL_firstorder_90Percentile
+- wavelet-LLL_firstorder_Energy
+- wavelet-LLL_firstorder_Kurtosis
+- wavelet-LLL_firstorder_Maximum
+- wavelet-LLL_firstorder_Minimum
+- wavelet-LLL_glcm_ClusterProminence
+- wavelet-LLL_glcm_Correlation
+- wavelet-LLL_glcm_DifferenceVariance
+- wavelet-LLL_glcm_Idmn
+- wavelet-LLL_glcm_Imc1
+- wavelet-LLL_glcm_Imc2
+- wavelet-LLL_glcm_JointEntropy
+- wavelet-LLL_glcm_MCC
+- wavelet-LLL_glcm_MaximumProbability
+- wavelet-LLL_glcm_SumEntropy
+- wavelet-LLL_gldm_DependenceEntropy
+- wavelet-LLL_gldm_DependenceNonUniformity
+- wavelet-LLL_gldm_LargeDependenceLowGrayLevelEmphasis
+- wavelet-LLL_gldm_SmallDependenceHighGrayLevelEmphasis
+- wavelet-LLL_glrlm_GrayLevelVariance
+- wavelet-LLL_glrlm_LongRunLowGrayLevelEmphasis
+- wavelet-LLL_glszm_GrayLevelNonUniformityNormalized
+- wavelet-LLL_glszm_LargeAreaLowGrayLevelEmphasis
+- wavelet-LLL_glszm_SizeZoneNonUniformityNormalized
+- wavelet-LLL_glszm_SmallAreaHighGrayLevelEmphasis
+- wavelet-LLL_glszm_ZoneEntropy
+- wavelet-LLL_ngtdm_Busyness
+- wavelet-LLL_ngtdm_Complexity
+- wavelet-LLL_ngtdm_Strength
+feature_sha256: 03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492
+fusion_dim: 256
+fusion_input_l2: false
+fusion_type: crossattention
+hidden_dims:
+- 256
+initialization: All trainable modules new; no downstream unimodal checkpoint
+intensity_note: No extra clipping or normalization; upstream HU provenance is unknown
+lambda_ct: 0.0
+lambda_pa: 0.0
+loss: fused Cox + alignment_weight * PAMT alignment
+lr: 0.0001
+metric_loss: Val Loss and final losses remain fused Cox
+model: radiomics_teacher
+n_events: 251
+n_features: 413
+n_patients: 721
+num_epochs: 30
+official_source: https://github.com/jaredleekatzman/DeepSurv/blob/master/deepsurv/deep_surv.py
+pa_input_dim: 1280
+pa_l2_normalize: false
+pa_model: abmil
+pa_patches: 25
+patience: 10
+protocol: saved five-fold CV; validation C-index selects checkpoint; not nested CV
+radiomics_grouping: class
+radiomics_groups:
+  firstorder:
+  - 0
+  - 1
+  - 2
+  - 3
+  - 4
+  - 5
+  - 6
+  - 7
+  - 8
+  - 40
+  - 41
+  - 42
+  - 43
+  - 44
+  - 45
+  - 46
+  - 78
+  - 79
+  - 80
+  - 81
+  - 82
+  - 83
+  - 84
+  - 85
+  - 86
+  - 124
+  - 125
+  - 126
+  - 155
+  - 156
+  - 157
+  - 158
+  - 159
+  - 160
+  - 161
+  - 162
+  - 189
+  - 190
+  - 191
+  - 192
+  - 193
+  - 194
+  - 195
+  - 196
+  - 219
+  - 220
+  - 221
+  - 222
+  - 223
+  - 224
+  - 225
+  - 249
+  - 250
+  - 251
+  - 252
+  - 253
+  - 254
+  - 255
+  - 256
+  - 257
+  - 283
+  - 284
+  - 285
+  - 286
+  - 287
+  - 288
+  - 289
+  - 315
+  - 316
+  - 317
+  - 318
+  - 319
+  - 320
+  - 321
+  - 349
+  - 350
+  - 351
+  - 352
+  - 353
+  - 354
+  - 355
+  - 356
+  - 357
+  - 383
+  - 384
+  - 385
+  - 386
+  - 387
+  - 388
+  glcm:
+  - 9
+  - 10
+  - 11
+  - 12
+  - 13
+  - 14
+  - 15
+  - 16
+  - 17
+  - 18
+  - 47
+  - 48
+  - 49
+  - 50
+  - 51
+  - 52
+  - 53
+  - 54
+  - 55
+  - 56
+  - 87
+  - 88
+  - 89
+  - 90
+  - 91
+  - 92
+  - 93
+  - 94
+  - 95
+  - 96
+  - 127
+  - 128
+  - 129
+  - 130
+  - 131
+  - 163
+  - 164
+  - 165
+  - 166
+  - 167
+  - 168
+  - 169
+  - 170
+  - 197
+  - 198
+  - 199
+  - 200
+  - 201
+  - 202
+  - 203
+  - 226
+  - 227
+  - 228
+  - 229
+  - 230
+  - 231
+  - 232
+  - 258
+  - 259
+  - 260
+  - 261
+  - 262
+  - 263
+  - 264
+  - 265
+  - 266
+  - 290
+  - 291
+  - 292
+  - 293
+  - 294
+  - 295
+  - 296
+  - 322
+  - 323
+  - 324
+  - 325
+  - 326
+  - 327
+  - 328
+  - 329
+  - 330
+  - 358
+  - 359
+  - 360
+  - 361
+  - 362
+  - 363
+  - 364
+  - 365
+  - 366
+  - 389
+  - 390
+  - 391
+  - 392
+  - 393
+  - 394
+  - 395
+  - 396
+  - 397
+  - 398
+  gldm:
+  - 19
+  - 20
+  - 21
+  - 22
+  - 23
+  - 24
+  - 57
+  - 58
+  - 59
+  - 60
+  - 61
+  - 62
+  - 63
+  - 97
+  - 98
+  - 99
+  - 100
+  - 101
+  - 102
+  - 132
+  - 133
+  - 134
+  - 135
+  - 136
+  - 137
+  - 171
+  - 172
+  - 173
+  - 174
+  - 175
+  - 176
+  - 204
+  - 205
+  - 206
+  - 233
+  - 234
+  - 235
+  - 236
+  - 237
+  - 267
+  - 268
+  - 269
+  - 270
+  - 271
+  - 272
+  - 273
+  - 297
+  - 298
+  - 299
+  - 300
+  - 301
+  - 302
+  - 331
+  - 332
+  - 333
+  - 334
+  - 335
+  - 336
+  - 337
+  - 367
+  - 368
+  - 369
+  - 370
+  - 371
+  - 372
+  - 373
+  - 399
+  - 400
+  - 401
+  - 402
+  glrlm:
+  - 25
+  - 26
+  - 27
+  - 28
+  - 29
+  - 64
+  - 65
+  - 66
+  - 67
+  - 103
+  - 104
+  - 105
+  - 106
+  - 107
+  - 108
+  - 138
+  - 139
+  - 177
+  - 178
+  - 179
+  - 180
+  - 181
+  - 207
+  - 208
+  - 209
+  - 238
+  - 239
+  - 240
+  - 274
+  - 303
+  - 304
+  - 305
+  - 306
+  - 338
+  - 339
+  - 374
+  - 403
+  - 404
+  glszm:
+  - 30
+  - 31
+  - 32
+  - 33
+  - 34
+  - 35
+  - 36
+  - 37
+  - 68
+  - 69
+  - 70
+  - 71
+  - 72
+  - 73
+  - 74
+  - 75
+  - 109
+  - 110
+  - 111
+  - 112
+  - 113
+  - 114
+  - 115
+  - 116
+  - 117
+  - 118
+  - 119
+  - 120
+  - 140
+  - 141
+  - 142
+  - 143
+  - 144
+  - 145
+  - 146
+  - 182
+  - 183
+  - 184
+  - 185
+  - 186
+  - 210
+  - 211
+  - 212
+  - 213
+  - 214
+  - 215
+  - 241
+  - 242
+  - 243
+  - 244
+  - 245
+  - 246
+  - 275
+  - 276
+  - 277
+  - 278
+  - 279
+  - 307
+  - 308
+  - 309
+  - 310
+  - 311
+  - 340
+  - 341
+  - 342
+  - 343
+  - 344
+  - 345
+  - 375
+  - 376
+  - 377
+  - 378
+  - 379
+  - 380
+  - 405
+  - 406
+  - 407
+  - 408
+  - 409
+  ngtdm:
+  - 38
+  - 39
+  - 76
+  - 77
+  - 121
+  - 122
+  - 123
+  - 147
+  - 148
+  - 187
+  - 188
+  - 216
+  - 217
+  - 218
+  - 247
+  - 248
+  - 280
+  - 281
+  - 282
+  - 312
+  - 313
+  - 314
+  - 346
+  - 347
+  - 348
+  - 381
+  - 382
+  - 410
+  - 411
+  - 412
+  shape:
+  - 149
+  - 150
+  - 151
+  - 152
+  - 153
+  - 154
+results_root: /home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4_pamtalignk2_w5
+seed: 123
+survival_loss: cox
+validation_note: Prefiltered whole-CT-cohort X; exploratory evaluation; train-only
+  Z-score
+versions:
+  joblib: 1.5.0
+  numpy: 1.26.4
+  pandas: 2.2.2
+  scikit-learn: 1.6.1
+  scikit-survival: 0.25.0
+  torch: 2.6.0+cu118
+weight_decay: 0.0005

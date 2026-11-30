@@ -49,19 +49,24 @@ def train_pact(model, train_loader, val_loader, optimizer, args, device, fold,
     criterion = partial(survival_loss, loss_type=loss_type,
                         rank_weight=getattr(args, "rank_weight", 1.0))
     loss_label = "Cox" if loss_type == "cox" else "Cox+Rank"
+    alignment_weight = getattr(args, 'alignment_weight', 0.)
     for epoch in range(1, args.num_epochs + 1):
         model.train()
         optimizer.zero_grad()
         losses, losses_fused, losses_ct, losses_pa = [], [], [], []
         risks_fused, risks_ct, risks_pa = [], [], []
         times, events = [], []
+        group_alignment, losses_alignment = [], []
         train_risks_fused_np, train_times_np, train_events_np = [], [], []
 
         for patient_index, batch in enumerate(train_loader, start=1):
             ct, pa, event, time, _ = batch
             ct = ct.to(device)
             pa = pa.to(device)
-            risk_fused, risk_ct, risk_pa = model(ct, pa)[:3]
+            output = model(ct, pa)
+            risk_fused, risk_ct, risk_pa = output[:3]
+            if alignment_weight:
+                group_alignment.append(output[-1])
             train_risks_fused_np.extend(
                 risk_fused.detach().cpu().numpy().reshape(-1).tolist()
             )
@@ -85,6 +90,13 @@ def train_pact(model, train_loader, val_loader, optimizer, args, device, fold,
                 loss_ct = criterion(cat_ct, cat_times, cat_events)
                 loss_pa = criterion(cat_pa, cat_times, cat_events)
                 loss = loss_fused + args.lambda_ct * loss_ct + args.lambda_pa * loss_pa
+                if alignment_weight:
+                    alignment = torch.stack(group_alignment).mean()
+                    loss = loss + alignment_weight * alignment
+                    losses_alignment.append(float(alignment.detach().cpu()))
+                    group_alignment = []
+                if not torch.isfinite(loss):
+                    raise FloatingPointError(f'Nonfinite loss at fold {fold}, epoch {epoch}')
                 loss.backward()
                 optimizer.step()
                 optimizer.zero_grad()
@@ -105,10 +117,15 @@ def train_pact(model, train_loader, val_loader, optimizer, args, device, fold,
 
         model.eval()
         val_risks_np, val_times_np, val_events_np = [], [], []
+        val_alignment_sum, val_count = 0., 0
         with torch.no_grad():
             for batch in val_loader:
                 ct, pa, event, time, _ = batch
-                risk = model(ct.to(device), pa.to(device))[0]
+                output = model(ct.to(device), pa.to(device))
+                risk = output[0]
+                if alignment_weight:
+                    val_alignment_sum += float(output[-1].cpu()) * len(time)
+                    val_count += len(time)
                 val_risks_np.extend(risk.detach().cpu().numpy().reshape(-1).tolist())
                 val_times_np.extend(time.detach().cpu().numpy().reshape(-1).tolist())
                 val_events_np.extend(event.detach().cpu().numpy().reshape(-1).astype(int).tolist())
@@ -125,10 +142,16 @@ def train_pact(model, train_loader, val_loader, optimizer, args, device, fold,
         ).cpu())
         components = (f"Fused {loss_label}: {np.mean(losses_fused):.4f}, "
                       f"CT {loss_label}: {np.mean(losses_ct):.4f}, PA {loss_label}: {np.mean(losses_pa):.4f}")
+        alignment_log = ''
+        if alignment_weight:
+            components += f', PAMT Align: {np.mean(losses_alignment):.4f}'
+            val_alignment = val_alignment_sum / val_count
+            alignment_log = (f' | Val Align: {val_alignment:.4f} | '
+                             f'Val Total Loss: {val_loss + alignment_weight * val_alignment:.4f}')
         print(
             f"Epoch {epoch}/{args.num_epochs} | Train Loss: {avg_loss:.4f} ({components}) | "
             f"Train C-index: {train_cindex:.4f} | Val Loss: {val_loss:.4f} | "
-            f"Val C-index: {val_cindex:.4f}"
+            f"Val C-index: {val_cindex:.4f}{alignment_log}"
         )
 
         if val_cindex > best_cindex:

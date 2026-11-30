@@ -49,7 +49,7 @@ class GABMIL(nn.Module):
         pooled = torch.bmm(weights.transpose(1, 2), H).squeeze(1)
         return pooled, weights
 
-    def forward(self, x):
+    def forward(self, x, return_patch_features=False):
         if x.dim() == 2:
             x = x.unsqueeze(0)
         H = self.compression(x)
@@ -60,6 +60,8 @@ class GABMIL(nn.Module):
         pooled = self.post_compression(pooled)
         output = self.risk_head(pooled)
         if self.n_bins is None:
+            if return_patch_features:
+                return output.squeeze(-1), pooled, weights, H
             return output.squeeze(-1), pooled, weights
 
         hazards = torch.sigmoid(output)

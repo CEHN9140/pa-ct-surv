@@ -1,0 +1,223 @@
+Checkpoints: /home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact/eagle_top25_abmil_medicalnet_layer4kv512_crossattention_raw_dropout0.25_epochs30_coxbs32_lr1e-4_blr1e-5_wd5e-4
+Results: /home/gly001/cqj/pa_ct_surv/results/pact_v8/pact/eagle_top25_abmil_medicalnet_layer4kv512_crossattention_raw_dropout0.25_epochs30_coxbs32_lr1e-4_blr1e-5_wd5e-4
+721 paired patients | abmil Raw Top25 | CT layer4 512 tokens | PA Q / CT KV | fused Cox only
+CV cohort: 721 | Held-out test: 0
+5-fold CV uses all samples; no held-out test set
+
+Fold 0/4 | Train 576 | Val 145
+[ResNetCox] Loaded pretrained from /home/gly001/cqj/pa_ct_surv/model/ct_pretrain/resnet_18_23dataset.pth
+  Missing keys (ok): ['fc.0.weight', 'fc.0.bias', 'fc.3.weight', 'fc.3.bias']
+Epoch 1/30 | Train Loss: 2.9392 (Fused Cox: 2.9392, CT Cox: 3.0481, PA Cox: 3.0920) | Train C-index: 0.6445 | Val Loss: 4.2486 | Val C-index: 0.7235
+Epoch 2/30 | Train Loss: 2.8540 (Fused Cox: 2.8540, CT Cox: 3.0585, PA Cox: 3.1095) | Train C-index: 0.7077 | Val Loss: 4.2278 | Val C-index: 0.7253
+Epoch 3/30 | Train Loss: 2.7713 (Fused Cox: 2.7713, CT Cox: 3.0486, PA Cox: 3.1023) | Train C-index: 0.7345 | Val Loss: 4.2195 | Val C-index: 0.7285
+Epoch 4/30 | Train Loss: 2.6816 (Fused Cox: 2.6816, CT Cox: 3.0480, PA Cox: 3.1079) | Train C-index: 0.7503 | Val Loss: 4.2053 | Val C-index: 0.7281
+Epoch 5/30 | Train Loss: 2.6771 (Fused Cox: 2.6771, CT Cox: 3.0402, PA Cox: 3.0994) | Train C-index: 0.7653 | Val Loss: 4.2137 | Val C-index: 0.7287
+Epoch 6/30 | Train Loss: 2.6097 (Fused Cox: 2.6097, CT Cox: 3.0502, PA Cox: 3.1078) | Train C-index: 0.7774 | Val Loss: 4.2992 | Val C-index: 0.7277
+Epoch 7/30 | Train Loss: 2.5560 (Fused Cox: 2.5560, CT Cox: 3.0405, PA Cox: 3.0912) | Train C-index: 0.7857 | Val Loss: 4.3774 | Val C-index: 0.7328
+Epoch 8/30 | Train Loss: 2.4756 (Fused Cox: 2.4756, CT Cox: 3.0377, PA Cox: 3.0829) | Train C-index: 0.7998 | Val Loss: 4.4208 | Val C-index: 0.7044
+Epoch 9/30 | Train Loss: 2.4060 (Fused Cox: 2.4060, CT Cox: 3.0436, PA Cox: 3.0718) | Train C-index: 0.8164 | Val Loss: 4.6019 | Val C-index: 0.7306
+Epoch 10/30 | Train Loss: 2.4801 (Fused Cox: 2.4801, CT Cox: 3.0671, PA Cox: 3.0920) | Train C-index: 0.8014 | Val Loss: 4.4527 | Val C-index: 0.6936
+Epoch 11/30 | Train Loss: 2.3777 (Fused Cox: 2.3777, CT Cox: 3.0410, PA Cox: 3.0752) | Train C-index: 0.8234 | Val Loss: 4.7746 | Val C-index: 0.7043
+Epoch 12/30 | Train Loss: 2.3983 (Fused Cox: 2.3983, CT Cox: 3.0758, PA Cox: 3.1088) | Train C-index: 0.8181 | Val Loss: 4.6836 | Val C-index: 0.7090
+Epoch 13/30 | Train Loss: 2.2421 (Fused Cox: 2.2421, CT Cox: 3.0620, PA Cox: 3.0891) | Train C-index: 0.8433 | Val Loss: 4.7202 | Val C-index: 0.7147
+Epoch 14/30 | Train Loss: 2.1896 (Fused Cox: 2.1896, CT Cox: 3.0616, PA Cox: 3.0804) | Train C-index: 0.8489 | Val Loss: 5.0527 | Val C-index: 0.6962
+Epoch 15/30 | Train Loss: 2.1427 (Fused Cox: 2.1427, CT Cox: 3.0490, PA Cox: 3.0623) | Train C-index: 0.8629 | Val Loss: 5.1516 | Val C-index: 0.6995
+Epoch 16/30 | Train Loss: 2.0445 (Fused Cox: 2.0445, CT Cox: 3.0577, PA Cox: 3.0642) | Train C-index: 0.8669 | Val Loss: 5.4106 | Val C-index: 0.7062
+Epoch 17/30 | Train Loss: 1.9787 (Fused Cox: 1.9787, CT Cox: 3.0700, PA Cox: 3.0805) | Train C-index: 0.8895 | Val Loss: 5.0000 | Val C-index: 0.7043
+Early stopping at epoch 17
+Fold 0 best C-index: 0.7328
+
+Extra survival metrics:
+cutoff_from_train_median: -1.774087
+n_test: 145
+n_high_risk: 78
+n_low_risk: 67
+n_event_test: 50
+logrank_stat: 32.862657
+logrank_p: 0.000000
+auc_36m: 0.745288
+auc_60m: 0.736356
+HR_high_vs_low: 8.136662
+HR_95CI_lower: 3.464147
+HR_95CI_upper: 19.111563
+cox_p: 0.000001
+Fold 0: {'train_loss': 5.289292812347412, 'train_cindex': 0.8212517808417646, 'val_loss': 4.377386569976807, 'val_cindex': 0.7327823691460055, 'cutoff_from_train_median': -1.7740873000000001, 'n_val': 145, 'n_event_val': 50, 'n_high_risk': 78, 'n_low_risk': 67, 'gap': 0.08846941169575917, 'auc_36m': 0.7452881843086777, 'auc_60m': 0.736355927005314, 'logrank_p': 9.890502913390523e-09, 'logrank_stat': 32.86265673831254, 'HR_high_vs_low': 8.136662186145442, 'HR_95CI_lower': 3.4641474046227096, 'HR_95CI_upper': 19.11156304812604, 'cox_p': 1.4960470492684284e-06}
+
+Fold 1/4 | Train 577 | Val 144
+[ResNetCox] Loaded pretrained from /home/gly001/cqj/pa_ct_surv/model/ct_pretrain/resnet_18_23dataset.pth
+  Missing keys (ok): ['fc.0.weight', 'fc.0.bias', 'fc.3.weight', 'fc.3.bias']
+Epoch 1/30 | Train Loss: 2.9663 (Fused Cox: 2.9663, CT Cox: 3.0311, PA Cox: 3.0735) | Train C-index: 0.6279 | Val Loss: 4.2519 | Val C-index: 0.7554
+Epoch 2/30 | Train Loss: 2.8539 (Fused Cox: 2.8539, CT Cox: 3.0289, PA Cox: 3.0859) | Train C-index: 0.6919 | Val Loss: 4.1616 | Val C-index: 0.7579
+Epoch 3/30 | Train Loss: 2.7973 (Fused Cox: 2.7973, CT Cox: 3.0391, PA Cox: 3.0961) | Train C-index: 0.7105 | Val Loss: 4.1407 | Val C-index: 0.7625
+Epoch 4/30 | Train Loss: 2.7253 (Fused Cox: 2.7253, CT Cox: 3.0367, PA Cox: 3.1019) | Train C-index: 0.7427 | Val Loss: 4.1459 | Val C-index: 0.7619
+Epoch 5/30 | Train Loss: 2.6502 (Fused Cox: 2.6502, CT Cox: 3.0517, PA Cox: 3.1107) | Train C-index: 0.7653 | Val Loss: 4.1185 | Val C-index: 0.7648
+Epoch 6/30 | Train Loss: 2.6631 (Fused Cox: 2.6631, CT Cox: 3.0341, PA Cox: 3.0816) | Train C-index: 0.7482 | Val Loss: 4.1468 | Val C-index: 0.7627
+Epoch 7/30 | Train Loss: 2.5946 (Fused Cox: 2.5946, CT Cox: 3.0547, PA Cox: 3.0932) | Train C-index: 0.7724 | Val Loss: 4.1101 | Val C-index: 0.7693
+Epoch 8/30 | Train Loss: 2.5375 (Fused Cox: 2.5375, CT Cox: 3.0235, PA Cox: 3.0605) | Train C-index: 0.7722 | Val Loss: 4.2314 | Val C-index: 0.7611
+Epoch 9/30 | Train Loss: 2.5552 (Fused Cox: 2.5552, CT Cox: 3.0512, PA Cox: 3.0747) | Train C-index: 0.7523 | Val Loss: 4.1646 | Val C-index: 0.7577
+Epoch 10/30 | Train Loss: 2.4680 (Fused Cox: 2.4680, CT Cox: 3.0371, PA Cox: 3.0691) | Train C-index: 0.7970 | Val Loss: 4.3229 | Val C-index: 0.7478
+Epoch 11/30 | Train Loss: 2.4190 (Fused Cox: 2.4190, CT Cox: 3.0465, PA Cox: 3.0671) | Train C-index: 0.8188 | Val Loss: 4.2623 | Val C-index: 0.7543
+Epoch 12/30 | Train Loss: 2.3494 (Fused Cox: 2.3494, CT Cox: 3.0347, PA Cox: 3.0609) | Train C-index: 0.8320 | Val Loss: 4.3610 | Val C-index: 0.7638
+Epoch 13/30 | Train Loss: 2.2413 (Fused Cox: 2.2413, CT Cox: 3.0530, PA Cox: 3.0759) | Train C-index: 0.8417 | Val Loss: 4.4191 | Val C-index: 0.7154
+Epoch 14/30 | Train Loss: 2.1835 (Fused Cox: 2.1835, CT Cox: 3.0302, PA Cox: 3.0467) | Train C-index: 0.8569 | Val Loss: 4.3033 | Val C-index: 0.7198
+Epoch 15/30 | Train Loss: 2.1077 (Fused Cox: 2.1077, CT Cox: 3.0422, PA Cox: 3.0633) | Train C-index: 0.8660 | Val Loss: 4.7470 | Val C-index: 0.7008
+Epoch 16/30 | Train Loss: 2.1076 (Fused Cox: 2.1076, CT Cox: 3.0438, PA Cox: 3.0669) | Train C-index: 0.8669 | Val Loss: 4.4134 | Val C-index: 0.7309
+Epoch 17/30 | Train Loss: 1.9652 (Fused Cox: 1.9652, CT Cox: 3.0557, PA Cox: 3.0715) | Train C-index: 0.8801 | Val Loss: 4.8287 | Val C-index: 0.7196
+Early stopping at epoch 17
+Fold 1 best C-index: 0.7693
+
+Extra survival metrics:
+cutoff_from_train_median: 0.022842
+n_test: 144
+n_high_risk: 65
+n_low_risk: 79
+n_event_test: 51
+logrank_stat: 41.799351
+logrank_p: 0.000000
+auc_36m: 0.793587
+auc_60m: 0.847777
+HR_high_vs_low: 6.649506
+HR_95CI_lower: 3.451536
+HR_95CI_upper: 12.810509
+cox_p: 0.000000
+Fold 1: {'train_loss': 5.342397689819336, 'train_cindex': 0.8112695262561942, 'val_loss': 4.110071182250977, 'val_cindex': 0.7693333333333333, 'cutoff_from_train_median': 0.022842094, 'n_val': 144, 'n_event_val': 51, 'n_high_risk': 65, 'n_low_risk': 79, 'gap': 0.04193619292286088, 'auc_36m': 0.7935870491350275, 'auc_60m': 0.8477772039905822, 'logrank_p': 1.0113698866781879e-10, 'logrank_stat': 41.799350896361844, 'HR_high_vs_low': 6.649506211366627, 'HR_95CI_lower': 3.4515358902706743, 'HR_95CI_upper': 12.810509367624125, 'cox_p': 1.4891546088142675e-08}
+
+Fold 2/4 | Train 577 | Val 144
+[ResNetCox] Loaded pretrained from /home/gly001/cqj/pa_ct_surv/model/ct_pretrain/resnet_18_23dataset.pth
+  Missing keys (ok): ['fc.0.weight', 'fc.0.bias', 'fc.3.weight', 'fc.3.bias']
+Epoch 1/30 | Train Loss: 2.9285 (Fused Cox: 2.9285, CT Cox: 3.0390, PA Cox: 3.0777) | Train C-index: 0.6336 | Val Loss: 4.3320 | Val C-index: 0.7011
+Epoch 2/30 | Train Loss: 2.7993 (Fused Cox: 2.7993, CT Cox: 3.0648, PA Cox: 3.1024) | Train C-index: 0.7156 | Val Loss: 4.2885 | Val C-index: 0.7114
+Epoch 3/30 | Train Loss: 2.7700 (Fused Cox: 2.7700, CT Cox: 3.0738, PA Cox: 3.1165) | Train C-index: 0.7388 | Val Loss: 4.3381 | Val C-index: 0.7072
+Epoch 4/30 | Train Loss: 2.7795 (Fused Cox: 2.7795, CT Cox: 3.0346, PA Cox: 3.0656) | Train C-index: 0.7252 | Val Loss: 4.3309 | Val C-index: 0.7128
+Epoch 5/30 | Train Loss: 2.6253 (Fused Cox: 2.6253, CT Cox: 3.0512, PA Cox: 3.0758) | Train C-index: 0.7693 | Val Loss: 4.3424 | Val C-index: 0.7245
+Epoch 6/30 | Train Loss: 2.6316 (Fused Cox: 2.6316, CT Cox: 3.0381, PA Cox: 3.0552) | Train C-index: 0.7708 | Val Loss: 4.3569 | Val C-index: 0.7291
+Epoch 7/30 | Train Loss: 2.5828 (Fused Cox: 2.5828, CT Cox: 3.0714, PA Cox: 3.0818) | Train C-index: 0.7791 | Val Loss: 4.5398 | Val C-index: 0.7255
+Epoch 8/30 | Train Loss: 2.4926 (Fused Cox: 2.4926, CT Cox: 3.0357, PA Cox: 3.0513) | Train C-index: 0.7990 | Val Loss: 4.5912 | Val C-index: 0.7245
+Epoch 9/30 | Train Loss: 2.4636 (Fused Cox: 2.4636, CT Cox: 3.0562, PA Cox: 3.0808) | Train C-index: 0.7973 | Val Loss: 4.6288 | Val C-index: 0.7390
+Epoch 10/30 | Train Loss: 2.3762 (Fused Cox: 2.3762, CT Cox: 3.0692, PA Cox: 3.0982) | Train C-index: 0.8103 | Val Loss: 4.8655 | Val C-index: 0.7269
+Epoch 11/30 | Train Loss: 2.3030 (Fused Cox: 2.3030, CT Cox: 3.0469, PA Cox: 3.0613) | Train C-index: 0.8056 | Val Loss: 4.5814 | Val C-index: 0.7331
+Epoch 12/30 | Train Loss: 2.2968 (Fused Cox: 2.2968, CT Cox: 3.0542, PA Cox: 3.0713) | Train C-index: 0.8287 | Val Loss: 4.7134 | Val C-index: 0.7340
+Epoch 13/30 | Train Loss: 2.1846 (Fused Cox: 2.1846, CT Cox: 3.0557, PA Cox: 3.0728) | Train C-index: 0.8534 | Val Loss: 4.8131 | Val C-index: 0.7311
+Epoch 14/30 | Train Loss: 2.1215 (Fused Cox: 2.1215, CT Cox: 3.0688, PA Cox: 3.0918) | Train C-index: 0.8651 | Val Loss: 5.0536 | Val C-index: 0.7277
+Epoch 15/30 | Train Loss: 1.9951 (Fused Cox: 1.9951, CT Cox: 3.0339, PA Cox: 3.0555) | Train C-index: 0.8741 | Val Loss: 5.3544 | Val C-index: 0.7219
+Epoch 16/30 | Train Loss: 1.9686 (Fused Cox: 1.9686, CT Cox: 3.0348, PA Cox: 3.0684) | Train C-index: 0.8865 | Val Loss: 5.2363 | Val C-index: 0.7221
+Epoch 17/30 | Train Loss: 1.8772 (Fused Cox: 1.8772, CT Cox: 3.0640, PA Cox: 3.0811) | Train C-index: 0.8980 | Val Loss: 4.8656 | Val C-index: 0.7333
+Epoch 18/30 | Train Loss: 1.9214 (Fused Cox: 1.9214, CT Cox: 3.0614, PA Cox: 3.0703) | Train C-index: 0.8892 | Val Loss: 5.4773 | Val C-index: 0.6879
+Epoch 19/30 | Train Loss: 1.8479 (Fused Cox: 1.8479, CT Cox: 3.0411, PA Cox: 3.0517) | Train C-index: 0.8965 | Val Loss: 5.4373 | Val C-index: 0.7181
+Early stopping at epoch 19
+Fold 2 best C-index: 0.7390
+
+Extra survival metrics:
+cutoff_from_train_median: -2.135730
+n_test: 144
+n_high_risk: 76
+n_low_risk: 68
+n_event_test: 49
+logrank_stat: 20.382650
+logrank_p: 0.000006
+auc_36m: 0.786856
+auc_60m: 0.742967
+HR_high_vs_low: 4.376744
+HR_95CI_lower: 2.176822
+HR_95CI_upper: 8.799931
+cox_p: 0.000034
+Fold 2: {'train_loss': 5.095583915710449, 'train_cindex': 0.8462627984299792, 'val_loss': 4.628833770751953, 'val_cindex': 0.7389816864560274, 'cutoff_from_train_median': -2.13573, 'n_val': 144, 'n_event_val': 49, 'n_high_risk': 76, 'n_low_risk': 68, 'gap': 0.10728111197395185, 'auc_36m': 0.7868560103316942, 'auc_60m': 0.7429666137684676, 'logrank_p': 6.3402035534822476e-06, 'logrank_stat': 20.38264960120814, 'HR_high_vs_low': 4.376743890884066, 'HR_95CI_lower': 2.176822354133004, 'HR_95CI_upper': 8.799931262200081, 'cox_p': 3.430650292673469e-05}
+
+Fold 3/4 | Train 577 | Val 144
+[ResNetCox] Loaded pretrained from /home/gly001/cqj/pa_ct_surv/model/ct_pretrain/resnet_18_23dataset.pth
+  Missing keys (ok): ['fc.0.weight', 'fc.0.bias', 'fc.3.weight', 'fc.3.bias']
+Epoch 1/30 | Train Loss: 2.9655 (Fused Cox: 2.9655, CT Cox: 3.0302, PA Cox: 3.0628) | Train C-index: 0.6164 | Val Loss: 4.2308 | Val C-index: 0.7552
+Epoch 2/30 | Train Loss: 2.8084 (Fused Cox: 2.8084, CT Cox: 3.0334, PA Cox: 3.0818) | Train C-index: 0.7036 | Val Loss: 4.2019 | Val C-index: 0.7618
+Epoch 3/30 | Train Loss: 2.8127 (Fused Cox: 2.8127, CT Cox: 3.0452, PA Cox: 3.1031) | Train C-index: 0.7165 | Val Loss: 4.1735 | Val C-index: 0.7687
+Epoch 4/30 | Train Loss: 2.7490 (Fused Cox: 2.7490, CT Cox: 3.0243, PA Cox: 3.0593) | Train C-index: 0.7452 | Val Loss: 4.1566 | Val C-index: 0.7637
+Epoch 5/30 | Train Loss: 2.6817 (Fused Cox: 2.6817, CT Cox: 3.0337, PA Cox: 3.0682) | Train C-index: 0.7440 | Val Loss: 4.1750 | Val C-index: 0.7722
+Epoch 6/30 | Train Loss: 2.7070 (Fused Cox: 2.7070, CT Cox: 3.0444, PA Cox: 3.0715) | Train C-index: 0.7525 | Val Loss: 4.1740 | Val C-index: 0.7771
+Epoch 7/30 | Train Loss: 2.6063 (Fused Cox: 2.6063, CT Cox: 3.0303, PA Cox: 3.0540) | Train C-index: 0.7769 | Val Loss: 4.1316 | Val C-index: 0.7778
+Epoch 8/30 | Train Loss: 2.5480 (Fused Cox: 2.5480, CT Cox: 3.0303, PA Cox: 3.0390) | Train C-index: 0.7754 | Val Loss: 4.2132 | Val C-index: 0.7769
+Epoch 9/30 | Train Loss: 2.4432 (Fused Cox: 2.4432, CT Cox: 3.0408, PA Cox: 3.0561) | Train C-index: 0.7996 | Val Loss: 4.1699 | Val C-index: 0.7869
+Epoch 10/30 | Train Loss: 2.4697 (Fused Cox: 2.4697, CT Cox: 3.0300, PA Cox: 3.0348) | Train C-index: 0.7930 | Val Loss: 4.1689 | Val C-index: 0.7873
+Epoch 11/30 | Train Loss: 2.4271 (Fused Cox: 2.4271, CT Cox: 3.0566, PA Cox: 3.0656) | Train C-index: 0.8189 | Val Loss: 4.2430 | Val C-index: 0.7837
+Epoch 12/30 | Train Loss: 2.3721 (Fused Cox: 2.3721, CT Cox: 3.0378, PA Cox: 3.0404) | Train C-index: 0.8323 | Val Loss: 4.1887 | Val C-index: 0.7776
+Epoch 13/30 | Train Loss: 2.3317 (Fused Cox: 2.3317, CT Cox: 3.0335, PA Cox: 3.0412) | Train C-index: 0.8297 | Val Loss: 4.3357 | Val C-index: 0.7753
+Epoch 14/30 | Train Loss: 2.2240 (Fused Cox: 2.2240, CT Cox: 3.0559, PA Cox: 3.0573) | Train C-index: 0.8433 | Val Loss: 4.3839 | Val C-index: 0.7728
+Epoch 15/30 | Train Loss: 2.1195 (Fused Cox: 2.1195, CT Cox: 3.0492, PA Cox: 3.0542) | Train C-index: 0.8407 | Val Loss: 4.5823 | Val C-index: 0.7612
+Epoch 16/30 | Train Loss: 2.0782 (Fused Cox: 2.0782, CT Cox: 3.0249, PA Cox: 3.0376) | Train C-index: 0.8563 | Val Loss: 4.6623 | Val C-index: 0.7606
+Epoch 17/30 | Train Loss: 2.0432 (Fused Cox: 2.0432, CT Cox: 3.0305, PA Cox: 3.0507) | Train C-index: 0.8747 | Val Loss: 4.5658 | Val C-index: 0.7649
+Epoch 18/30 | Train Loss: 1.9408 (Fused Cox: 1.9408, CT Cox: 3.0382, PA Cox: 3.0482) | Train C-index: 0.8947 | Val Loss: 4.6632 | Val C-index: 0.7635
+Epoch 19/30 | Train Loss: 1.9756 (Fused Cox: 1.9756, CT Cox: 3.0460, PA Cox: 3.0537) | Train C-index: 0.8952 | Val Loss: 4.5912 | Val C-index: 0.7550
+Epoch 20/30 | Train Loss: 1.8334 (Fused Cox: 1.8334, CT Cox: 3.0407, PA Cox: 3.0497) | Train C-index: 0.8982 | Val Loss: 4.8067 | Val C-index: 0.7591
+Early stopping at epoch 20
+Fold 3 best C-index: 0.7873
+
+Extra survival metrics:
+cutoff_from_train_median: -0.970225
+n_test: 144
+n_high_risk: 68
+n_low_risk: 76
+n_event_test: 50
+logrank_stat: 36.438592
+logrank_p: 0.000000
+auc_36m: 0.854872
+auc_60m: 0.839610
+HR_high_vs_low: 6.504085
+HR_95CI_lower: 3.241070
+HR_95CI_upper: 13.052208
+cox_p: 0.000000
+Fold 3: {'train_loss': 5.132814884185791, 'train_cindex': 0.8427064281301857, 'val_loss': 4.16885232925415, 'val_cindex': 0.7873329459616502, 'cutoff_from_train_median': -0.9702251, 'n_val': 144, 'n_event_val': 50, 'n_high_risk': 68, 'n_low_risk': 76, 'gap': 0.05537348216853555, 'auc_36m': 0.8548715885678795, 'auc_60m': 0.8396104025713564, 'logrank_p': 1.5755256879485026e-09, 'logrank_stat': 36.43859210203323, 'HR_high_vs_low': 6.5040850799036, 'HR_95CI_lower': 3.2410701437761134, 'HR_95CI_upper': 13.05220832935692, 'cox_p': 1.3728047833175497e-07}
+
+Fold 4/4 | Train 577 | Val 144
+[ResNetCox] Loaded pretrained from /home/gly001/cqj/pa_ct_surv/model/ct_pretrain/resnet_18_23dataset.pth
+  Missing keys (ok): ['fc.0.weight', 'fc.0.bias', 'fc.3.weight', 'fc.3.bias']
+Epoch 1/30 | Train Loss: 2.8830 (Fused Cox: 2.8830, CT Cox: 3.0404, PA Cox: 3.0665) | Train C-index: 0.6780 | Val Loss: 4.4630 | Val C-index: 0.6589
+Epoch 2/30 | Train Loss: 2.7606 (Fused Cox: 2.7606, CT Cox: 3.0653, PA Cox: 3.0847) | Train C-index: 0.7343 | Val Loss: 4.5240 | Val C-index: 0.6651
+Epoch 3/30 | Train Loss: 2.6781 (Fused Cox: 2.6781, CT Cox: 3.0077, PA Cox: 3.0526) | Train C-index: 0.7429 | Val Loss: 4.5259 | Val C-index: 0.6691
+Epoch 4/30 | Train Loss: 2.7246 (Fused Cox: 2.7246, CT Cox: 3.0387, PA Cox: 3.0894) | Train C-index: 0.7406 | Val Loss: 4.4936 | Val C-index: 0.6840
+Epoch 5/30 | Train Loss: 2.6684 (Fused Cox: 2.6684, CT Cox: 3.0473, PA Cox: 3.0777) | Train C-index: 0.7488 | Val Loss: 4.4921 | Val C-index: 0.6834
+Epoch 6/30 | Train Loss: 2.5765 (Fused Cox: 2.5765, CT Cox: 3.0414, PA Cox: 3.0679) | Train C-index: 0.7744 | Val Loss: 4.4813 | Val C-index: 0.6937
+Epoch 7/30 | Train Loss: 2.5752 (Fused Cox: 2.5752, CT Cox: 3.0541, PA Cox: 3.0694) | Train C-index: 0.7917 | Val Loss: 4.4521 | Val C-index: 0.7075
+Epoch 8/30 | Train Loss: 2.4646 (Fused Cox: 2.4646, CT Cox: 3.0681, PA Cox: 3.0882) | Train C-index: 0.8040 | Val Loss: 4.4157 | Val C-index: 0.7095
+Epoch 9/30 | Train Loss: 2.4470 (Fused Cox: 2.4470, CT Cox: 3.0466, PA Cox: 3.0687) | Train C-index: 0.8065 | Val Loss: 4.5060 | Val C-index: 0.7159
+Epoch 10/30 | Train Loss: 2.4372 (Fused Cox: 2.4372, CT Cox: 3.0322, PA Cox: 3.0576) | Train C-index: 0.8094 | Val Loss: 4.5454 | Val C-index: 0.7007
+Epoch 11/30 | Train Loss: 2.3607 (Fused Cox: 2.3607, CT Cox: 3.0427, PA Cox: 3.0668) | Train C-index: 0.8178 | Val Loss: 4.4786 | Val C-index: 0.7144
+Epoch 12/30 | Train Loss: 2.3338 (Fused Cox: 2.3338, CT Cox: 3.0412, PA Cox: 3.0703) | Train C-index: 0.8345 | Val Loss: 4.5293 | Val C-index: 0.7171
+Epoch 13/30 | Train Loss: 2.1956 (Fused Cox: 2.1956, CT Cox: 3.0489, PA Cox: 3.0830) | Train C-index: 0.8569 | Val Loss: 4.6620 | Val C-index: 0.6992
+Epoch 14/30 | Train Loss: 2.1220 (Fused Cox: 2.1220, CT Cox: 3.0530, PA Cox: 3.0733) | Train C-index: 0.8684 | Val Loss: 4.6879 | Val C-index: 0.7114
+Epoch 15/30 | Train Loss: 2.1450 (Fused Cox: 2.1450, CT Cox: 3.0503, PA Cox: 3.0665) | Train C-index: 0.8614 | Val Loss: 4.6293 | Val C-index: 0.7157
+Epoch 16/30 | Train Loss: 2.0313 (Fused Cox: 2.0313, CT Cox: 3.0257, PA Cox: 3.0367) | Train C-index: 0.8656 | Val Loss: 4.9577 | Val C-index: 0.6853
+Epoch 17/30 | Train Loss: 1.9256 (Fused Cox: 1.9256, CT Cox: 3.0222, PA Cox: 3.0306) | Train C-index: 0.8842 | Val Loss: 4.8730 | Val C-index: 0.6963
+Epoch 18/30 | Train Loss: 1.7775 (Fused Cox: 1.7775, CT Cox: 3.0391, PA Cox: 3.0373) | Train C-index: 0.9039 | Val Loss: 5.2345 | Val C-index: 0.7144
+Epoch 19/30 | Train Loss: 1.8281 (Fused Cox: 1.8281, CT Cox: 3.0359, PA Cox: 3.0297) | Train C-index: 0.8928 | Val Loss: 5.3152 | Val C-index: 0.6769
+Epoch 20/30 | Train Loss: 1.7943 (Fused Cox: 1.7943, CT Cox: 3.0388, PA Cox: 3.0423) | Train C-index: 0.9106 | Val Loss: 5.2072 | Val C-index: 0.6551
+Epoch 21/30 | Train Loss: 1.7422 (Fused Cox: 1.7422, CT Cox: 3.0338, PA Cox: 3.0378) | Train C-index: 0.9095 | Val Loss: 4.9564 | Val C-index: 0.7195
+Epoch 22/30 | Train Loss: 1.7804 (Fused Cox: 1.7804, CT Cox: 3.0345, PA Cox: 3.0301) | Train C-index: 0.8858 | Val Loss: 5.2363 | Val C-index: 0.6883
+Epoch 23/30 | Train Loss: 1.8385 (Fused Cox: 1.8385, CT Cox: 3.0343, PA Cox: 3.0302) | Train C-index: 0.8966 | Val Loss: 5.1997 | Val C-index: 0.6769
+Epoch 24/30 | Train Loss: 1.6306 (Fused Cox: 1.6306, CT Cox: 3.0420, PA Cox: 3.0425) | Train C-index: 0.9247 | Val Loss: 5.1658 | Val C-index: 0.6790
+Epoch 25/30 | Train Loss: 1.5680 (Fused Cox: 1.5680, CT Cox: 3.0503, PA Cox: 3.0557) | Train C-index: 0.9208 | Val Loss: 5.3041 | Val C-index: 0.6855
+Epoch 26/30 | Train Loss: 1.5576 (Fused Cox: 1.5576, CT Cox: 3.0218, PA Cox: 3.0259) | Train C-index: 0.9210 | Val Loss: 5.2559 | Val C-index: 0.6988
+Epoch 27/30 | Train Loss: 1.5484 (Fused Cox: 1.5484, CT Cox: 3.0219, PA Cox: 3.0267) | Train C-index: 0.9295 | Val Loss: 5.5089 | Val C-index: 0.6935
+Epoch 28/30 | Train Loss: 1.5183 (Fused Cox: 1.5183, CT Cox: 3.0350, PA Cox: 3.0396) | Train C-index: 0.9321 | Val Loss: 5.6209 | Val C-index: 0.6815
+Epoch 29/30 | Train Loss: 1.4353 (Fused Cox: 1.4353, CT Cox: 3.0491, PA Cox: 3.0517) | Train C-index: 0.9384 | Val Loss: 6.0784 | Val C-index: 0.6762
+Epoch 30/30 | Train Loss: 1.4215 (Fused Cox: 1.4215, CT Cox: 3.0425, PA Cox: 3.0444) | Train C-index: 0.9422 | Val Loss: 5.5422 | Val C-index: 0.6714
+Fold 4 best C-index: 0.7195
+
+Extra survival metrics:
+cutoff_from_train_median: -2.951811
+n_test: 144
+n_high_risk: 82
+n_low_risk: 62
+n_event_test: 51
+logrank_stat: 8.678865
+logrank_p: 0.003219
+auc_36m: 0.751540
+auc_60m: 0.683190
+HR_high_vs_low: 2.446030
+HR_95CI_lower: 1.321484
+HR_95CI_upper: 4.527534
+cox_p: 0.004409
+Fold 4: {'train_loss': 4.2230730056762695, 'train_cindex': 0.9363814675389545, 'val_loss': 4.956423759460449, 'val_cindex': 0.7195284274576915, 'cutoff_from_train_median': -2.9518108, 'n_val': 144, 'n_event_val': 51, 'n_high_risk': 82, 'n_low_risk': 62, 'gap': 0.21685304008126294, 'auc_36m': 0.7515402209101324, 'auc_60m': 0.6831899664088805, 'logrank_p': 0.0032192134344592176, 'logrank_stat': 8.6788653690506, 'HR_high_vs_low': 2.4460300600163567, 'HR_95CI_lower': 1.3214837905440018, 'HR_95CI_upper': 4.527534198539534, 'cox_p': 0.004409011060321128}
+
+==================================================
+5-Fold CV Summary
+==================================================
+  Train C-index: 0.8516 ± 0.0496
+  Val C-index: 0.7496 ± 0.0279

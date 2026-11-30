@@ -1,5 +1,7 @@
 """Risk-set listwise knowledge distillation loss for survival analysis."""
 
+import math
+
 import torch
 import torch.nn.functional as F
 
@@ -9,11 +11,15 @@ def risk_set_listwise_kd(
     teacher_risk: torch.Tensor,
     time: torch.Tensor,
     event: torch.Tensor,
-    temperature: float = 2.0,
+    temperature: float = 1.0,
 ) -> torch.Tensor:
-    """Distill teacher relative-risk distributions within Cox risk sets."""
-    if temperature <= 0:
-        raise ValueError("temperature must be positive")
+    """Event-average KL(teacher || student) over time>=event-time sets, times T².
+
+    Uses the supplied batch's risk sets and repeats a tied-time component for
+    every event, matching Breslow event weighting. Teacher targets are detached.
+    """
+    if not math.isfinite(temperature) or temperature <= 0:
+        raise ValueError("temperature must be finite and positive")
 
     student_risk = student_risk.reshape(-1)
     teacher_risk = teacher_risk.detach().reshape(-1)

@@ -1,0 +1,216 @@
+{
+  "version": "pact_v8",
+  "task": "pact_radiomics",
+  "imported_completed_training": true,
+  "protocol": "ordinary5fold; own validation C-index selects checkpoint; max30/patience10",
+  "source_results": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher",
+  "source_checkpoints": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher",
+  "source_log": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/logs/teacher.log",
+  "target_results": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4",
+  "target_checkpoints": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4",
+  "target_log": "/home/gly001/cqj/pa_ct_surv/logs/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4.log",
+  "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+  "note": "source_run_config.yaml and experiment_completed.json preserve original training provenance",
+  "files": [
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/run_config.yaml",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/run_config.yaml",
+      "sha256": "08c95f529e0d6efc023b550a267134223252d104d89e91de9ecad0dc2f1e8e6b"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/oof_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/oof_predictions.csv",
+      "sha256": "76ccf8769601cb1142f5d4440af5dcee294302b9829ea64614817c61cdf1e23e"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/metrics.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/metrics.csv",
+      "sha256": "9e7a8a33561323a60b5e2ab4bc24418e5ac05adcfeb9c430d5559f41434b6c49"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/completed.json",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/completed.json",
+      "sha256": "573cc5eb3fe52e2cebd0b3e13977f82cc64a6099900576f0f4bfcfe147215bfc"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/experiment_completed.json",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/experiment_completed.json",
+      "sha256": "bf260c50310ddd552f664d279b5a977d6b6fbe0a03c8652f0bf873b81da2668a"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_0/train_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_0/train_predictions.csv",
+      "sha256": "6683def585de23f53adace1e51a6bc98a05b0bf2329dfe9b630446270ad40bba"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_0/val_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_0/val_predictions.csv",
+      "sha256": "c5df9c6e936092c135b65870d1c660386a8bd24d39894abcfe0e6d022cdf6cf9"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_0/km_high_vs_low.png",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_0/km_high_vs_low.png",
+      "sha256": "4b6bb22ac62e028823cca596a4eb17462441e512eb7a10651f0f1dddabf63636"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_1/train_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_1/train_predictions.csv",
+      "sha256": "648294f31715e96c7aa067c186de4ac42be6f189a6085883ca8b44f9a265c3d4"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_1/val_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_1/val_predictions.csv",
+      "sha256": "8c978e0922462648648043c467278b2636b0ae82bd970e433d673e516d7b10d4"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_1/km_high_vs_low.png",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_1/km_high_vs_low.png",
+      "sha256": "2bb3f51c4a7c2e4a98328baf61288e3f77426ea65ab96f442093e580ba02da34"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_2/train_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_2/train_predictions.csv",
+      "sha256": "6300d0c7050d401a84e77e1a6352ab27808c0eac001cccef6e5258895a1327c8"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_2/val_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_2/val_predictions.csv",
+      "sha256": "eae57aa1d244191f3e2c3645175e46b28d218afd4af9cfe2413c1372197807b9"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_2/km_high_vs_low.png",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_2/km_high_vs_low.png",
+      "sha256": "1891c5b47d4232a2401b6d8480134d980e11f8e652aaa88748b07dea1cfb7b12"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_3/train_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_3/train_predictions.csv",
+      "sha256": "f2caf6da87d8be3fa3c8cdde06576c3330f7e46fcf9945a9dbbcb2a1614ea045"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_3/val_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_3/val_predictions.csv",
+      "sha256": "f7c56ee92ab99db664140299b1243b84e50c40015e10e645168ce2313f4bafb8"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_3/km_high_vs_low.png",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_3/km_high_vs_low.png",
+      "sha256": "0890c6a1c22cb7d7a94002fac9d3198971929d4c74000044f8c1abcaf7b26145"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_4/train_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_4/train_predictions.csv",
+      "sha256": "a56eb905d702ffacbd893c6ea07cb0fc02fadf0cc4f986d4dcbab3f3b5935d1a"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_4/val_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_4/val_predictions.csv",
+      "sha256": "9a828312b406c4201079a8786a010211d4a147b820c6d361f231c0bf5c6d6b7f"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher/fold_4/km_high_vs_low.png",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_4/km_high_vs_low.png",
+      "sha256": "11dfcfd36be49160544939ca0f2f41c0832ab3424f8fd52b1b722199c48c29e9"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_0/preprocessor.joblib",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_0/preprocessor.joblib",
+      "sha256": "c84d177afa83809470140d333e0923a4399d324c0f9c0e04766ef5edb54210e4"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_0/feature_names.json",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_0/feature_names.json",
+      "sha256": "32088202fdabab67a4536d819aec38e69dc743cb2e29d9319415959c32d85e53"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_0/model_config.yaml",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_0/model_config.yaml",
+      "sha256": "fd0b2ce80501b0421a5725ff98e8fd2ba4d9f1d0052f835f930724a0f21b8a2a"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_0/best_model.pth",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_0/best_model.pth",
+      "sha256": "abca065f13efaf61bd9185a8fb5d9d361f6d7c0c08e14eee8c61927f0d9d8c8d"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_1/preprocessor.joblib",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_1/preprocessor.joblib",
+      "sha256": "b3aadaac31ddf748b48c45427e360cd5e7ac613e25a0ea52fb53691d8bd97701"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_1/feature_names.json",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_1/feature_names.json",
+      "sha256": "32088202fdabab67a4536d819aec38e69dc743cb2e29d9319415959c32d85e53"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_1/model_config.yaml",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_1/model_config.yaml",
+      "sha256": "fd0b2ce80501b0421a5725ff98e8fd2ba4d9f1d0052f835f930724a0f21b8a2a"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_1/best_model.pth",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_1/best_model.pth",
+      "sha256": "1b07ff6c21183011e4969e95059de661803c1ccea7c616ce0aec8012dd0fee33"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_2/preprocessor.joblib",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_2/preprocessor.joblib",
+      "sha256": "1f210cc034badb9b0e0e09129fbc703d0f409f48d7b5f9605efc0e49ad70a3da"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_2/feature_names.json",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_2/feature_names.json",
+      "sha256": "32088202fdabab67a4536d819aec38e69dc743cb2e29d9319415959c32d85e53"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_2/model_config.yaml",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_2/model_config.yaml",
+      "sha256": "fd0b2ce80501b0421a5725ff98e8fd2ba4d9f1d0052f835f930724a0f21b8a2a"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_2/best_model.pth",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_2/best_model.pth",
+      "sha256": "b7bc24ec897df97bc4c0bcff695de1405a76306382777df6cda6980bf14418ba"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_3/preprocessor.joblib",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_3/preprocessor.joblib",
+      "sha256": "9a030b85dbc33b6cb255862b1eae608c5610368dc3f254a7a201b854c8a81dec"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_3/feature_names.json",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_3/feature_names.json",
+      "sha256": "32088202fdabab67a4536d819aec38e69dc743cb2e29d9319415959c32d85e53"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_3/model_config.yaml",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_3/model_config.yaml",
+      "sha256": "fd0b2ce80501b0421a5725ff98e8fd2ba4d9f1d0052f835f930724a0f21b8a2a"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_3/best_model.pth",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_3/best_model.pth",
+      "sha256": "d77449e667cd9a64f6eeeeb89049ee1fa157761486186e1d2f675cfbd331f8c0"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_4/preprocessor.joblib",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_4/preprocessor.joblib",
+      "sha256": "27599e9c547aaf4b4bf12e9ba982d45a86504eafc396c080daf16186b639af8d"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_4/feature_names.json",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_4/feature_names.json",
+      "sha256": "32088202fdabab67a4536d819aec38e69dc743cb2e29d9319415959c32d85e53"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_4/model_config.yaml",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_4/model_config.yaml",
+      "sha256": "fd0b2ce80501b0421a5725ff98e8fd2ba4d9f1d0052f835f930724a0f21b8a2a"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher/fold_4/best_model.pth",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4/fold_4/best_model.pth",
+      "sha256": "a606afcec8b0ae48dc455a4ba1ab015e1e4152c3927e3c10924fa4205d69079f"
+    }
+  ]
+}

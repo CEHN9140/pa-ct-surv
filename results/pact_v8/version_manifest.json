@@ -1,0 +1,68 @@
+{
+  "version": "pact_v8",
+  "cohort": "/home/gly001/cqj/pa_ct_surv/data/pact_v8/eagle_top25/all_label_roi64.csv",
+  "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+  "runs": [
+    {
+      "version": "pact_v8",
+      "task": "pathology",
+      "imported_completed_training": true,
+      "protocol": "ordinary5fold; own validation C-index selects checkpoint; max30/patience10",
+      "source_results": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/pathology",
+      "source_checkpoints": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/pathology",
+      "source_log": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/logs/pathology.log",
+      "target_results": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pathology/eagle_top25_virchow2_cls_raw_cv5_roi64_abmil_cox_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4",
+      "target_checkpoints": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pathology/eagle_top25_virchow2_cls_raw_cv5_roi64_abmil_cox_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4",
+      "target_log": "/home/gly001/cqj/pa_ct_surv/logs/pact_v8/pathology/eagle_top25_virchow2_cls_raw_cv5_roi64_abmil_cox_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4.log",
+      "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+      "note": "source_run_config.yaml and experiment_completed.json preserve original training provenance"
+    },
+    {
+      "version": "pact_v8",
+      "task": "ct",
+      "imported_completed_training": true,
+      "protocol": "ordinary5fold; own validation C-index selects checkpoint; max30/patience10",
+      "source_results": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image",
+      "source_checkpoints": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/checkpoints/image",
+      "source_log": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/logs/image.log",
+      "target_results": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4",
+      "target_checkpoints": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4",
+      "target_log": "/home/gly001/cqj/pa_ct_surv/logs/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4.log",
+      "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+      "note": "source_run_config.yaml and experiment_completed.json preserve original training provenance"
+    },
+    {
+      "version": "pact_v8",
+      "task": "ct_radiomics",
+      "imported_completed_training": true,
+      "protocol": "ordinary5fold; own validation C-index selects checkpoint; max30/patience10",
+      "source_results": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/radiomics",
+      "source_checkpoints": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/checkpoints/radiomics",
+      "source_log": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/logs/radiomics.log",
+      "target_results": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct_radiomics/radiomics_deepsurv_dropout0.25_epochs30_bs32_lr1e-4_wd5e-4",
+      "target_checkpoints": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/ct_radiomics/radiomics_deepsurv_dropout0.25_epochs30_bs32_lr1e-4_wd5e-4",
+      "target_log": "/home/gly001/cqj/pa_ct_surv/logs/pact_v8/ct_radiomics/radiomics_deepsurv_dropout0.25_epochs30_bs32_lr1e-4_wd5e-4.log",
+      "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+      "note": "source_run_config.yaml and experiment_completed.json preserve original training provenance"
+    },
+    {
+      "version": "pact_v8",
+      "task": "pact_radiomics",
+      "imported_completed_training": true,
+      "protocol": "ordinary5fold; own validation C-index selects checkpoint; max30/patience10",
+      "source_results": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/results/teacher",
+      "source_checkpoints": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/checkpoints/teacher",
+      "source_log": "/home/gly001/cqj/pa_ct_surv/tests/30_balanced_standard_all/private/logs/teacher.log",
+      "target_results": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4",
+      "target_checkpoints": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4",
+      "target_log": "/home/gly001/cqj/pa_ct_surv/logs/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4.log",
+      "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+      "note": "source_run_config.yaml and experiment_completed.json preserve original training provenance"
+    }
+  ],
+  "original_cohort_sha256": {
+    "/home/gly001/cqj/pa_ct_surv/data/eagle/top25/all_label_roi64.csv": "f5c44a5951a79f99bb356ada3f40dfdaf13073274bb0fcf69beb05586d90d67d",
+    "/home/gly001/cqj/pa_ct_surv/data/trident/features_uni_v1/all_label_roi64.csv": "5de84052c04bf35cb29c9188fc81ad5b72a3c0d5cb030ecb98115b8713115abb",
+    "/home/gly001/cqj/pa_ct_surv/tests/27_balanced_fold_comparison/private/balanced_cohort.csv": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72"
+  }
+}

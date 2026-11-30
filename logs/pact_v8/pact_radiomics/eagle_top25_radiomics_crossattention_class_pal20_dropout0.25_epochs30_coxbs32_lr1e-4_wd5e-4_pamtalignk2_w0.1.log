@@ -1,0 +1,219 @@
+Cohort: 721 patients | Events: 251 | Saved folds 0..4
+Radiomics token groups: {'shape': 6, 'firstorder': 89, 'glcm': 101, 'glrlm': 38, 'glszm': 79, 'gldm': 70, 'ngtdm': 30}
+Teacher fusion: crossattention | Pathology patch L2: False | PA: 25 x 1280 -> abmil -> 256
+Loss: fused Cox + 0.1 * PAMT alignment; auxiliary branch Cox weights=0
+Model: RadiomicsTeacher | Device: cpu | Epochs: 30 | Batch: 32 | LR: 0.0001 | Weight Decay: 0.0005 | Dropout: 0.25
+CT input: 413 -> group tokens x 256 | Patience: 10 | Seed: 123
+CV cohort: 721 | Held-out test: 0
+5-fold CV uses all samples; no held-out test set
+
+Fold 0 | Train 576 | Val 145
+Epoch 1/30 | Train Loss: 3.2078 (Fused Cox: 2.9441, CT Cox: 3.0494, PA Cox: 3.0586, PAMT Align: 2.6361) | Train C-index: 0.6452 | Val Loss: 4.2440 | Val C-index: 0.7294 | Val Align: 2.6820 | Val Total Loss: 4.5122
+Epoch 2/30 | Train Loss: 3.1091 (Fused Cox: 2.8629, CT Cox: 3.0479, PA Cox: 3.0561, PAMT Align: 2.4621) | Train C-index: 0.7033 | Val Loss: 4.2066 | Val C-index: 0.7269 | Val Align: 2.5815 | Val Total Loss: 4.4648
+Epoch 3/30 | Train Loss: 2.8868 (Fused Cox: 2.6428, CT Cox: 3.0173, PA Cox: 3.0375, PAMT Align: 2.4393) | Train C-index: 0.7626 | Val Loss: 4.2246 | Val C-index: 0.7365 | Val Align: 2.5362 | Val Total Loss: 4.4782
+Epoch 4/30 | Train Loss: 2.8890 (Fused Cox: 2.6478, CT Cox: 3.0389, PA Cox: 3.0423, PAMT Align: 2.4119) | Train C-index: 0.7569 | Val Loss: 4.2545 | Val C-index: 0.7330 | Val Align: 2.4818 | Val Total Loss: 4.5027
+Epoch 5/30 | Train Loss: 2.8872 (Fused Cox: 2.6490, CT Cox: 3.0542, PA Cox: 3.0686, PAMT Align: 2.3825) | Train C-index: 0.7712 | Val Loss: 4.1940 | Val C-index: 0.7495 | Val Align: 2.4589 | Val Total Loss: 4.4399
+Epoch 6/30 | Train Loss: 2.8277 (Fused Cox: 2.5884, CT Cox: 3.0597, PA Cox: 3.0675, PAMT Align: 2.3934) | Train C-index: 0.7834 | Val Loss: 4.2378 | Val C-index: 0.7491 | Val Align: 2.4881 | Val Total Loss: 4.4866
+Epoch 7/30 | Train Loss: 2.7172 (Fused Cox: 2.4805, CT Cox: 3.0698, PA Cox: 3.0665, PAMT Align: 2.3672) | Train C-index: 0.8087 | Val Loss: 4.4034 | Val C-index: 0.7422 | Val Align: 2.4431 | Val Total Loss: 4.6477
+Epoch 8/30 | Train Loss: 2.7025 (Fused Cox: 2.4681, CT Cox: 3.0336, PA Cox: 3.0414, PAMT Align: 2.3433) | Train C-index: 0.8155 | Val Loss: 4.3508 | Val C-index: 0.7267 | Val Align: 2.4297 | Val Total Loss: 4.5938
+Epoch 9/30 | Train Loss: 2.5929 (Fused Cox: 2.3575, CT Cox: 3.0576, PA Cox: 3.0507, PAMT Align: 2.3541) | Train C-index: 0.8372 | Val Loss: 4.4878 | Val C-index: 0.7420 | Val Align: 2.3961 | Val Total Loss: 4.7274
+Epoch 10/30 | Train Loss: 2.5201 (Fused Cox: 2.2871, CT Cox: 3.0462, PA Cox: 3.0509, PAMT Align: 2.3301) | Train C-index: 0.8468 | Val Loss: 4.7668 | Val C-index: 0.6720 | Val Align: 2.3660 | Val Total Loss: 5.0034
+Epoch 11/30 | Train Loss: 2.5155 (Fused Cox: 2.2825, CT Cox: 3.0492, PA Cox: 3.0489, PAMT Align: 2.3299) | Train C-index: 0.8426 | Val Loss: 4.3662 | Val C-index: 0.7501 | Val Align: 2.3323 | Val Total Loss: 4.5995
+Epoch 12/30 | Train Loss: 2.3808 (Fused Cox: 2.1487, CT Cox: 3.0462, PA Cox: 3.0402, PAMT Align: 2.3213) | Train C-index: 0.8605 | Val Loss: 5.0547 | Val C-index: 0.7123 | Val Align: 2.3247 | Val Total Loss: 5.2872
+Epoch 13/30 | Train Loss: 2.3385 (Fused Cox: 2.1081, CT Cox: 3.0420, PA Cox: 3.0388, PAMT Align: 2.3044) | Train C-index: 0.8652 | Val Loss: 4.8653 | Val C-index: 0.7255 | Val Align: 2.2907 | Val Total Loss: 5.0944
+Epoch 14/30 | Train Loss: 2.3137 (Fused Cox: 2.0826, CT Cox: 3.0471, PA Cox: 3.0479, PAMT Align: 2.3112) | Train C-index: 0.8786 | Val Loss: 4.9790 | Val C-index: 0.7308 | Val Align: 2.3154 | Val Total Loss: 5.2105
+Epoch 15/30 | Train Loss: 2.1689 (Fused Cox: 1.9400, CT Cox: 3.0594, PA Cox: 3.0596, PAMT Align: 2.2895) | Train C-index: 0.8839 | Val Loss: 5.1591 | Val C-index: 0.7273 | Val Align: 2.3416 | Val Total Loss: 5.3933
+Epoch 16/30 | Train Loss: 2.1102 (Fused Cox: 1.8809, CT Cox: 3.0247, PA Cox: 3.0197, PAMT Align: 2.2924) | Train C-index: 0.8985 | Val Loss: 4.9495 | Val C-index: 0.6826 | Val Align: 2.3465 | Val Total Loss: 5.1842
+Epoch 17/30 | Train Loss: 2.0136 (Fused Cox: 1.7855, CT Cox: 3.0454, PA Cox: 3.0397, PAMT Align: 2.2802) | Train C-index: 0.9092 | Val Loss: 5.0731 | Val C-index: 0.7233 | Val Align: 2.3095 | Val Total Loss: 5.3040
+Epoch 18/30 | Train Loss: 1.9985 (Fused Cox: 1.7707, CT Cox: 3.0296, PA Cox: 3.0269, PAMT Align: 2.2786) | Train C-index: 0.9100 | Val Loss: 5.4172 | Val C-index: 0.7133 | Val Align: 2.2922 | Val Total Loss: 5.6464
+Epoch 19/30 | Train Loss: 1.9077 (Fused Cox: 1.6798, CT Cox: 3.0363, PA Cox: 3.0341, PAMT Align: 2.2784) | Train C-index: 0.9186 | Val Loss: 5.5430 | Val C-index: 0.7060 | Val Align: 2.2719 | Val Total Loss: 5.7702
+Epoch 20/30 | Train Loss: 1.8349 (Fused Cox: 1.6080, CT Cox: 3.0587, PA Cox: 3.0576, PAMT Align: 2.2690) | Train C-index: 0.9180 | Val Loss: 5.4869 | Val C-index: 0.6922 | Val Align: 2.2675 | Val Total Loss: 5.7137
+Epoch 21/30 | Train Loss: 1.9275 (Fused Cox: 1.7007, CT Cox: 3.0298, PA Cox: 3.0268, PAMT Align: 2.2678) | Train C-index: 0.9116 | Val Loss: 5.7142 | Val C-index: 0.7151 | Val Align: 2.2868 | Val Total Loss: 5.9429
+Early stopping at epoch 21
+Fold 0 best C-index: 0.7501
+
+Extra survival metrics:
+cutoff_from_train_median: -0.938220
+n_test: 145
+n_high_risk: 85
+n_low_risk: 60
+n_event_test: 50
+logrank_stat: 26.475066
+logrank_p: 0.000000
+auc_36m: 0.756675
+auc_60m: 0.763885
+HR_high_vs_low: 6.902645
+HR_95CI_lower: 2.937877
+HR_95CI_upper: 16.218004
+cox_p: 0.000009
+Fold 0 | Train Loss: 4.8315 | Train C-index: 0.8859 | Val Loss: 4.3662 | Val C-index: 0.7501
+
+Fold 1 | Train 577 | Val 144
+Epoch 1/30 | Train Loss: 3.2201 (Fused Cox: 2.9609, CT Cox: 3.0307, PA Cox: 3.0396, PAMT Align: 2.5917) | Train C-index: 0.6219 | Val Loss: 4.1638 | Val C-index: 0.7678 | Val Align: 2.4778 | Val Total Loss: 4.4116
+Epoch 2/30 | Train Loss: 3.0920 (Fused Cox: 2.8460, CT Cox: 3.0608, PA Cox: 3.0647, PAMT Align: 2.4608) | Train C-index: 0.7063 | Val Loss: 4.1508 | Val C-index: 0.7690 | Val Align: 2.4838 | Val Total Loss: 4.3992
+Epoch 3/30 | Train Loss: 3.0208 (Fused Cox: 2.7798, CT Cox: 3.0641, PA Cox: 3.0814, PAMT Align: 2.4098) | Train C-index: 0.7316 | Val Loss: 4.1375 | Val C-index: 0.7733 | Val Align: 2.4790 | Val Total Loss: 4.3854
+Epoch 4/30 | Train Loss: 2.9330 (Fused Cox: 2.6938, CT Cox: 3.0297, PA Cox: 3.0420, PAMT Align: 2.3922) | Train C-index: 0.7433 | Val Loss: 4.1198 | Val C-index: 0.7762 | Val Align: 2.4356 | Val Total Loss: 4.3633
+Epoch 5/30 | Train Loss: 2.8160 (Fused Cox: 2.5773, CT Cox: 3.0448, PA Cox: 3.0617, PAMT Align: 2.3869) | Train C-index: 0.7825 | Val Loss: 4.2381 | Val C-index: 0.7741 | Val Align: 2.4401 | Val Total Loss: 4.4821
+Epoch 6/30 | Train Loss: 2.8260 (Fused Cox: 2.5906, CT Cox: 3.0529, PA Cox: 3.0525, PAMT Align: 2.3542) | Train C-index: 0.7786 | Val Loss: 4.2234 | Val C-index: 0.7701 | Val Align: 2.4466 | Val Total Loss: 4.4681
+Epoch 7/30 | Train Loss: 2.7276 (Fused Cox: 2.4930, CT Cox: 3.0419, PA Cox: 3.0425, PAMT Align: 2.3465) | Train C-index: 0.8086 | Val Loss: 4.2169 | Val C-index: 0.7581 | Val Align: 2.4023 | Val Total Loss: 4.4571
+Epoch 8/30 | Train Loss: 2.6762 (Fused Cox: 2.4426, CT Cox: 3.0304, PA Cox: 3.0345, PAMT Align: 2.3358) | Train C-index: 0.8061 | Val Loss: 4.1910 | Val C-index: 0.7701 | Val Align: 2.3698 | Val Total Loss: 4.4280
+Epoch 9/30 | Train Loss: 2.5849 (Fused Cox: 2.3535, CT Cox: 3.0470, PA Cox: 3.0447, PAMT Align: 2.3146) | Train C-index: 0.8257 | Val Loss: 4.4005 | Val C-index: 0.7463 | Val Align: 2.3806 | Val Total Loss: 4.6386
+Epoch 10/30 | Train Loss: 2.4994 (Fused Cox: 2.2695, CT Cox: 3.0394, PA Cox: 3.0327, PAMT Align: 2.2984) | Train C-index: 0.8387 | Val Loss: 4.4143 | Val C-index: 0.7345 | Val Align: 2.3719 | Val Total Loss: 4.6515
+Epoch 11/30 | Train Loss: 2.3998 (Fused Cox: 2.1697, CT Cox: 3.0622, PA Cox: 3.0660, PAMT Align: 2.3005) | Train C-index: 0.8552 | Val Loss: 4.8792 | Val C-index: 0.7343 | Val Align: 2.3504 | Val Total Loss: 5.1143
+Epoch 12/30 | Train Loss: 2.3989 (Fused Cox: 2.1661, CT Cox: 3.0415, PA Cox: 3.0422, PAMT Align: 2.3280) | Train C-index: 0.8627 | Val Loss: 4.3762 | Val C-index: 0.7440 | Val Align: 2.3569 | Val Total Loss: 4.6119
+Epoch 13/30 | Train Loss: 2.2733 (Fused Cox: 2.0439, CT Cox: 3.0414, PA Cox: 3.0402, PAMT Align: 2.2935) | Train C-index: 0.8762 | Val Loss: 4.9621 | Val C-index: 0.7286 | Val Align: 2.3857 | Val Total Loss: 5.2006
+Epoch 14/30 | Train Loss: 2.2271 (Fused Cox: 1.9976, CT Cox: 3.0530, PA Cox: 3.0567, PAMT Align: 2.2946) | Train C-index: 0.8622 | Val Loss: 5.0826 | Val C-index: 0.7017 | Val Align: 2.3984 | Val Total Loss: 5.3225
+Early stopping at epoch 14
+Fold 1 best C-index: 0.7762
+
+Extra survival metrics:
+cutoff_from_train_median: -0.515880
+n_test: 144
+n_high_risk: 69
+n_low_risk: 75
+n_event_test: 51
+logrank_stat: 45.131798
+logrank_p: 0.000000
+auc_36m: 0.804313
+auc_60m: 0.834207
+HR_high_vs_low: 8.163263
+HR_95CI_lower: 3.954847
+HR_95CI_upper: 16.849923
+cox_p: 0.000000
+Fold 1 | Train Loss: 5.3937 | Train C-index: 0.7992 | Val Loss: 4.1198 | Val C-index: 0.7762
+
+Fold 2 | Train 577 | Val 144
+Epoch 1/30 | Train Loss: 3.2374 (Fused Cox: 2.9748, CT Cox: 3.0482, PA Cox: 3.0414, PAMT Align: 2.6254) | Train C-index: 0.6258 | Val Loss: 4.3097 | Val C-index: 0.7158 | Val Align: 2.3880 | Val Total Loss: 4.5485
+Epoch 2/30 | Train Loss: 3.0559 (Fused Cox: 2.8050, CT Cox: 3.0722, PA Cox: 3.0651, PAMT Align: 2.5092) | Train C-index: 0.7294 | Val Loss: 4.2671 | Val C-index: 0.7291 | Val Align: 2.4464 | Val Total Loss: 4.5118
+Epoch 3/30 | Train Loss: 2.9888 (Fused Cox: 2.7438, CT Cox: 3.0619, PA Cox: 3.0555, PAMT Align: 2.4500) | Train C-index: 0.7430 | Val Loss: 4.2876 | Val C-index: 0.7275 | Val Align: 2.4183 | Val Total Loss: 4.5294
+Epoch 4/30 | Train Loss: 2.8593 (Fused Cox: 2.6183, CT Cox: 3.0768, PA Cox: 3.0533, PAMT Align: 2.4096) | Train C-index: 0.7773 | Val Loss: 4.2678 | Val C-index: 0.7309 | Val Align: 2.4005 | Val Total Loss: 4.5078
+Epoch 5/30 | Train Loss: 2.8417 (Fused Cox: 2.6023, CT Cox: 3.0749, PA Cox: 3.0560, PAMT Align: 2.3938) | Train C-index: 0.7825 | Val Loss: 4.3218 | Val C-index: 0.7267 | Val Align: 2.3409 | Val Total Loss: 4.5559
+Epoch 6/30 | Train Loss: 2.7432 (Fused Cox: 2.5065, CT Cox: 3.0446, PA Cox: 3.0247, PAMT Align: 2.3671) | Train C-index: 0.8005 | Val Loss: 4.4744 | Val C-index: 0.7253 | Val Align: 2.3656 | Val Total Loss: 4.7110
+Epoch 7/30 | Train Loss: 2.6632 (Fused Cox: 2.4255, CT Cox: 3.0696, PA Cox: 3.0481, PAMT Align: 2.3766) | Train C-index: 0.7998 | Val Loss: 4.4817 | Val C-index: 0.7350 | Val Align: 2.3696 | Val Total Loss: 4.7187
+Epoch 8/30 | Train Loss: 2.6430 (Fused Cox: 2.4083, CT Cox: 3.0595, PA Cox: 3.0423, PAMT Align: 2.3467) | Train C-index: 0.8220 | Val Loss: 4.5659 | Val C-index: 0.7376 | Val Align: 2.3324 | Val Total Loss: 4.7992
+Epoch 9/30 | Train Loss: 2.5061 (Fused Cox: 2.2717, CT Cox: 3.0430, PA Cox: 3.0259, PAMT Align: 2.3442) | Train C-index: 0.8395 | Val Loss: 4.7143 | Val C-index: 0.7464 | Val Align: 2.3031 | Val Total Loss: 4.9446
+Epoch 10/30 | Train Loss: 2.5466 (Fused Cox: 2.3134, CT Cox: 3.0236, PA Cox: 3.0093, PAMT Align: 2.3324) | Train C-index: 0.8269 | Val Loss: 4.6562 | Val C-index: 0.7348 | Val Align: 2.3024 | Val Total Loss: 4.8864
+Epoch 11/30 | Train Loss: 2.4064 (Fused Cox: 2.1732, CT Cox: 3.0639, PA Cox: 3.0505, PAMT Align: 2.3320) | Train C-index: 0.8537 | Val Loss: 4.7871 | Val C-index: 0.7450 | Val Align: 2.2958 | Val Total Loss: 5.0166
+Epoch 12/30 | Train Loss: 2.3727 (Fused Cox: 2.1400, CT Cox: 3.0461, PA Cox: 3.0369, PAMT Align: 2.3265) | Train C-index: 0.8616 | Val Loss: 4.8814 | Val C-index: 0.7398 | Val Align: 2.2595 | Val Total Loss: 5.1074
+Epoch 13/30 | Train Loss: 2.3162 (Fused Cox: 2.0851, CT Cox: 3.0506, PA Cox: 3.0416, PAMT Align: 2.3111) | Train C-index: 0.8719 | Val Loss: 4.7716 | Val C-index: 0.7400 | Val Align: 2.2682 | Val Total Loss: 4.9984
+Epoch 14/30 | Train Loss: 2.2675 (Fused Cox: 2.0375, CT Cox: 3.0535, PA Cox: 3.0450, PAMT Align: 2.3001) | Train C-index: 0.8722 | Val Loss: 4.8660 | Val C-index: 0.7108 | Val Align: 2.2395 | Val Total Loss: 5.0899
+Epoch 15/30 | Train Loss: 2.1481 (Fused Cox: 1.9185, CT Cox: 3.0400, PA Cox: 3.0337, PAMT Align: 2.2957) | Train C-index: 0.8988 | Val Loss: 5.2157 | Val C-index: 0.7331 | Val Align: 2.2467 | Val Total Loss: 5.4404
+Epoch 16/30 | Train Loss: 2.0993 (Fused Cox: 1.8706, CT Cox: 3.0582, PA Cox: 3.0437, PAMT Align: 2.2870) | Train C-index: 0.8849 | Val Loss: 5.1530 | Val C-index: 0.7241 | Val Align: 2.2550 | Val Total Loss: 5.3785
+Epoch 17/30 | Train Loss: 2.1465 (Fused Cox: 1.9172, CT Cox: 3.0481, PA Cox: 3.0377, PAMT Align: 2.2929) | Train C-index: 0.8917 | Val Loss: 4.9630 | Val C-index: 0.7231 | Val Align: 2.2405 | Val Total Loss: 5.1871
+Epoch 18/30 | Train Loss: 1.9774 (Fused Cox: 1.7491, CT Cox: 3.0673, PA Cox: 3.0554, PAMT Align: 2.2829) | Train C-index: 0.9154 | Val Loss: 5.5712 | Val C-index: 0.7285 | Val Align: 2.2311 | Val Total Loss: 5.7943
+Epoch 19/30 | Train Loss: 2.0916 (Fused Cox: 1.8633, CT Cox: 3.0466, PA Cox: 3.0349, PAMT Align: 2.2830) | Train C-index: 0.8893 | Val Loss: 5.0854 | Val C-index: 0.7156 | Val Align: 2.2227 | Val Total Loss: 5.3076
+Early stopping at epoch 19
+Fold 2 best C-index: 0.7464
+
+Extra survival metrics:
+cutoff_from_train_median: -2.043196
+n_test: 144
+n_high_risk: 80
+n_low_risk: 64
+n_event_test: 49
+logrank_stat: 23.413657
+logrank_p: 0.000001
+auc_36m: 0.802061
+auc_60m: 0.765583
+HR_high_vs_low: 5.375966
+HR_95CI_lower: 2.510913
+HR_95CI_upper: 11.510163
+cox_p: 0.000015
+Fold 2 | Train Loss: 4.9692 | Train C-index: 0.8712 | Val Loss: 4.7143 | Val C-index: 0.7464
+
+Fold 3 | Train 577 | Val 144
+Epoch 1/30 | Train Loss: 3.1951 (Fused Cox: 2.9291, CT Cox: 3.0392, PA Cox: 3.0366, PAMT Align: 2.6601) | Train C-index: 0.6348 | Val Loss: 4.2668 | Val C-index: 0.7387 | Val Align: 2.4254 | Val Total Loss: 4.5093
+Epoch 2/30 | Train Loss: 3.0885 (Fused Cox: 2.8395, CT Cox: 3.0608, PA Cox: 3.0440, PAMT Align: 2.4900) | Train C-index: 0.7134 | Val Loss: 4.2110 | Val C-index: 0.7488 | Val Align: 2.4756 | Val Total Loss: 4.4585
+Epoch 3/30 | Train Loss: 2.9521 (Fused Cox: 2.7079, CT Cox: 3.0495, PA Cox: 3.0267, PAMT Align: 2.4426) | Train C-index: 0.7559 | Val Loss: 4.2173 | Val C-index: 0.7529 | Val Align: 2.4255 | Val Total Loss: 4.4599
+Epoch 4/30 | Train Loss: 2.9662 (Fused Cox: 2.7239, CT Cox: 3.0438, PA Cox: 3.0360, PAMT Align: 2.4232) | Train C-index: 0.7471 | Val Loss: 4.2214 | Val C-index: 0.7527 | Val Align: 2.3699 | Val Total Loss: 4.4584
+Epoch 5/30 | Train Loss: 2.8959 (Fused Cox: 2.6589, CT Cox: 3.0559, PA Cox: 3.0381, PAMT Align: 2.3705) | Train C-index: 0.7615 | Val Loss: 4.2344 | Val C-index: 0.7519 | Val Align: 2.3416 | Val Total Loss: 4.4686
+Epoch 6/30 | Train Loss: 2.7909 (Fused Cox: 2.5545, CT Cox: 3.0552, PA Cox: 3.0300, PAMT Align: 2.3640) | Train C-index: 0.7980 | Val Loss: 4.2330 | Val C-index: 0.7600 | Val Align: 2.3423 | Val Total Loss: 4.4672
+Epoch 7/30 | Train Loss: 2.7954 (Fused Cox: 2.5607, CT Cox: 3.0484, PA Cox: 3.0125, PAMT Align: 2.3468) | Train C-index: 0.7875 | Val Loss: 4.3513 | Val C-index: 0.7571 | Val Align: 2.3268 | Val Total Loss: 4.5839
+Epoch 8/30 | Train Loss: 2.7107 (Fused Cox: 2.4782, CT Cox: 3.0636, PA Cox: 3.0343, PAMT Align: 2.3242) | Train C-index: 0.8072 | Val Loss: 4.2616 | Val C-index: 0.7604 | Val Align: 2.3142 | Val Total Loss: 4.4930
+Epoch 9/30 | Train Loss: 2.6998 (Fused Cox: 2.4662, CT Cox: 3.0488, PA Cox: 3.0271, PAMT Align: 2.3352) | Train C-index: 0.8049 | Val Loss: 4.2666 | Val C-index: 0.7631 | Val Align: 2.3245 | Val Total Loss: 4.4991
+Epoch 10/30 | Train Loss: 2.5837 (Fused Cox: 2.3521, CT Cox: 3.0334, PA Cox: 3.0113, PAMT Align: 2.3161) | Train C-index: 0.8296 | Val Loss: 4.4584 | Val C-index: 0.7602 | Val Align: 2.3040 | Val Total Loss: 4.6887
+Epoch 11/30 | Train Loss: 2.5037 (Fused Cox: 2.2730, CT Cox: 3.0624, PA Cox: 3.0375, PAMT Align: 2.3071) | Train C-index: 0.8478 | Val Loss: 4.4253 | Val C-index: 0.7532 | Val Align: 2.2882 | Val Total Loss: 4.6542
+Epoch 12/30 | Train Loss: 2.4231 (Fused Cox: 2.1925, CT Cox: 3.0339, PA Cox: 3.0170, PAMT Align: 2.3060) | Train C-index: 0.8510 | Val Loss: 4.3553 | Val C-index: 0.7614 | Val Align: 2.2858 | Val Total Loss: 4.5839
+Epoch 13/30 | Train Loss: 2.3755 (Fused Cox: 2.1453, CT Cox: 3.0575, PA Cox: 3.0353, PAMT Align: 2.3028) | Train C-index: 0.8590 | Val Loss: 4.5211 | Val C-index: 0.7635 | Val Align: 2.2739 | Val Total Loss: 4.7484
+Epoch 14/30 | Train Loss: 2.2768 (Fused Cox: 2.0489, CT Cox: 3.0515, PA Cox: 3.0322, PAMT Align: 2.2785) | Train C-index: 0.8785 | Val Loss: 4.6587 | Val C-index: 0.7614 | Val Align: 2.2332 | Val Total Loss: 4.8820
+Epoch 15/30 | Train Loss: 2.2498 (Fused Cox: 2.0219, CT Cox: 3.0402, PA Cox: 3.0228, PAMT Align: 2.2789) | Train C-index: 0.8795 | Val Loss: 4.6157 | Val C-index: 0.7552 | Val Align: 2.2313 | Val Total Loss: 4.8388
+Epoch 16/30 | Train Loss: 2.2055 (Fused Cox: 1.9760, CT Cox: 3.0395, PA Cox: 3.0163, PAMT Align: 2.2946) | Train C-index: 0.8902 | Val Loss: 4.7111 | Val C-index: 0.7676 | Val Align: 2.2391 | Val Total Loss: 4.9350
+Epoch 17/30 | Train Loss: 2.1057 (Fused Cox: 1.8786, CT Cox: 3.0350, PA Cox: 3.0164, PAMT Align: 2.2707) | Train C-index: 0.9022 | Val Loss: 4.5778 | Val C-index: 0.7591 | Val Align: 2.2620 | Val Total Loss: 4.8040
+Epoch 18/30 | Train Loss: 2.0060 (Fused Cox: 1.7792, CT Cox: 3.0322, PA Cox: 3.0220, PAMT Align: 2.2683) | Train C-index: 0.9076 | Val Loss: 4.7801 | Val C-index: 0.7654 | Val Align: 2.2448 | Val Total Loss: 5.0045
+Epoch 19/30 | Train Loss: 1.9774 (Fused Cox: 1.7504, CT Cox: 3.0165, PA Cox: 3.0033, PAMT Align: 2.2691) | Train C-index: 0.9066 | Val Loss: 4.9873 | Val C-index: 0.7744 | Val Align: 2.2432 | Val Total Loss: 5.2116
+Epoch 20/30 | Train Loss: 1.9847 (Fused Cox: 1.7577, CT Cox: 3.0506, PA Cox: 3.0355, PAMT Align: 2.2706) | Train C-index: 0.9095 | Val Loss: 4.8988 | Val C-index: 0.7531 | Val Align: 2.2455 | Val Total Loss: 5.1234
+Epoch 21/30 | Train Loss: 1.9770 (Fused Cox: 1.7517, CT Cox: 3.0512, PA Cox: 3.0365, PAMT Align: 2.2526) | Train C-index: 0.9124 | Val Loss: 5.1660 | Val C-index: 0.7579 | Val Align: 2.2491 | Val Total Loss: 5.3909
+Epoch 22/30 | Train Loss: 1.9887 (Fused Cox: 1.7639, CT Cox: 3.0339, PA Cox: 3.0249, PAMT Align: 2.2483) | Train C-index: 0.9174 | Val Loss: 5.1098 | Val C-index: 0.7498 | Val Align: 2.2409 | Val Total Loss: 5.3339
+Epoch 23/30 | Train Loss: 1.7940 (Fused Cox: 1.5663, CT Cox: 3.0348, PA Cox: 3.0301, PAMT Align: 2.2767) | Train C-index: 0.9308 | Val Loss: 5.1967 | Val C-index: 0.7552 | Val Align: 2.2400 | Val Total Loss: 5.4207
+Epoch 24/30 | Train Loss: 1.7791 (Fused Cox: 1.5556, CT Cox: 3.0756, PA Cox: 3.0730, PAMT Align: 2.2351) | Train C-index: 0.9319 | Val Loss: 5.2828 | Val C-index: 0.7372 | Val Align: 2.2229 | Val Total Loss: 5.5051
+Epoch 25/30 | Train Loss: 1.8291 (Fused Cox: 1.6050, CT Cox: 3.0460, PA Cox: 3.0448, PAMT Align: 2.2405) | Train C-index: 0.9289 | Val Loss: 5.2738 | Val C-index: 0.7612 | Val Align: 2.2081 | Val Total Loss: 5.4946
+Epoch 26/30 | Train Loss: 1.8452 (Fused Cox: 1.6218, CT Cox: 3.0520, PA Cox: 3.0483, PAMT Align: 2.2342) | Train C-index: 0.9200 | Val Loss: 4.9685 | Val C-index: 0.7637 | Val Align: 2.2091 | Val Total Loss: 5.1894
+Epoch 27/30 | Train Loss: 1.7169 (Fused Cox: 1.4919, CT Cox: 3.0326, PA Cox: 3.0300, PAMT Align: 2.2499) | Train C-index: 0.9299 | Val Loss: 5.0134 | Val C-index: 0.7653 | Val Align: 2.2101 | Val Total Loss: 5.2344
+Epoch 28/30 | Train Loss: 1.7109 (Fused Cox: 1.4875, CT Cox: 3.0421, PA Cox: 3.0386, PAMT Align: 2.2338) | Train C-index: 0.9325 | Val Loss: 5.2213 | Val C-index: 0.7623 | Val Align: 2.1999 | Val Total Loss: 5.4413
+Epoch 29/30 | Train Loss: 1.7080 (Fused Cox: 1.4859, CT Cox: 3.0499, PA Cox: 3.0449, PAMT Align: 2.2204) | Train C-index: 0.9398 | Val Loss: 5.5668 | Val C-index: 0.7482 | Val Align: 2.2021 | Val Total Loss: 5.7870
+Early stopping at epoch 29
+Fold 3 best C-index: 0.7744
+
+Extra survival metrics:
+cutoff_from_train_median: -2.412620
+n_test: 144
+n_high_risk: 73
+n_low_risk: 71
+n_event_test: 50
+logrank_stat: 28.543181
+logrank_p: 0.000000
+auc_36m: 0.820381
+auc_60m: 0.820322
+HR_high_vs_low: 5.470193
+HR_95CI_lower: 2.724046
+HR_95CI_upper: 10.984769
+cox_p: 0.000002
+Fold 3 | Train Loss: 4.3111 | Train C-index: 0.9353 | Val Loss: 4.9873 | Val C-index: 0.7744
+
+Fold 4 | Train 577 | Val 144
+Epoch 1/30 | Train Loss: 3.1241 (Fused Cox: 2.8599, CT Cox: 3.0143, PA Cox: 3.0116, PAMT Align: 2.6427) | Train C-index: 0.6665 | Val Loss: 4.4782 | Val C-index: 0.6798 | Val Align: 2.5035 | Val Total Loss: 4.7286
+Epoch 2/30 | Train Loss: 3.0177 (Fused Cox: 2.7691, CT Cox: 3.0386, PA Cox: 3.0419, PAMT Align: 2.4852) | Train C-index: 0.7190 | Val Loss: 4.4825 | Val C-index: 0.6885 | Val Align: 2.4672 | Val Total Loss: 4.7292
+Epoch 3/30 | Train Loss: 2.9708 (Fused Cox: 2.7285, CT Cox: 3.0530, PA Cox: 3.0481, PAMT Align: 2.4233) | Train C-index: 0.7465 | Val Loss: 4.4262 | Val C-index: 0.7028 | Val Align: 2.4449 | Val Total Loss: 4.6706
+Epoch 4/30 | Train Loss: 2.8321 (Fused Cox: 2.5920, CT Cox: 3.0317, PA Cox: 3.0311, PAMT Align: 2.4003) | Train C-index: 0.7788 | Val Loss: 4.4836 | Val C-index: 0.7001 | Val Align: 2.4070 | Val Total Loss: 4.7243
+Epoch 5/30 | Train Loss: 2.8748 (Fused Cox: 2.6353, CT Cox: 3.0523, PA Cox: 3.0385, PAMT Align: 2.3956) | Train C-index: 0.7723 | Val Loss: 4.4465 | Val C-index: 0.7034 | Val Align: 2.3873 | Val Total Loss: 4.6852
+Epoch 6/30 | Train Loss: 2.7809 (Fused Cox: 2.5417, CT Cox: 3.0459, PA Cox: 3.0413, PAMT Align: 2.3914) | Train C-index: 0.7941 | Val Loss: 4.4002 | Val C-index: 0.7087 | Val Align: 2.3682 | Val Total Loss: 4.6370
+Epoch 7/30 | Train Loss: 2.7388 (Fused Cox: 2.5030, CT Cox: 3.0649, PA Cox: 3.0493, PAMT Align: 2.3577) | Train C-index: 0.8041 | Val Loss: 4.4631 | Val C-index: 0.7193 | Val Align: 2.3602 | Val Total Loss: 4.6991
+Epoch 8/30 | Train Loss: 2.6407 (Fused Cox: 2.4070, CT Cox: 3.0493, PA Cox: 3.0360, PAMT Align: 2.3372) | Train C-index: 0.7943 | Val Loss: 4.4853 | Val C-index: 0.7210 | Val Align: 2.3435 | Val Total Loss: 4.7196
+Epoch 9/30 | Train Loss: 2.5491 (Fused Cox: 2.3160, CT Cox: 3.0348, PA Cox: 3.0229, PAMT Align: 2.3316) | Train C-index: 0.8333 | Val Loss: 4.5127 | Val C-index: 0.7294 | Val Align: 2.3314 | Val Total Loss: 4.7458
+Epoch 10/30 | Train Loss: 2.4757 (Fused Cox: 2.2434, CT Cox: 3.0540, PA Cox: 3.0443, PAMT Align: 2.3230) | Train C-index: 0.8455 | Val Loss: 4.5710 | Val C-index: 0.7203 | Val Align: 2.3269 | Val Total Loss: 4.8037
+Epoch 11/30 | Train Loss: 2.4232 (Fused Cox: 2.1905, CT Cox: 3.0623, PA Cox: 3.0490, PAMT Align: 2.3268) | Train C-index: 0.8508 | Val Loss: 4.5150 | Val C-index: 0.7150 | Val Align: 2.3268 | Val Total Loss: 4.7477
+Epoch 12/30 | Train Loss: 2.4045 (Fused Cox: 2.1742, CT Cox: 3.0444, PA Cox: 3.0420, PAMT Align: 2.3028) | Train C-index: 0.8565 | Val Loss: 4.7678 | Val C-index: 0.7161 | Val Align: 2.2966 | Val Total Loss: 4.9975
+Epoch 13/30 | Train Loss: 2.3064 (Fused Cox: 2.0762, CT Cox: 3.0405, PA Cox: 3.0294, PAMT Align: 2.3014) | Train C-index: 0.8730 | Val Loss: 4.8672 | Val C-index: 0.7131 | Val Align: 2.2938 | Val Total Loss: 5.0965
+Epoch 14/30 | Train Loss: 2.2965 (Fused Cox: 2.0694, CT Cox: 3.0126, PA Cox: 2.9991, PAMT Align: 2.2711) | Train C-index: 0.8809 | Val Loss: 4.4080 | Val C-index: 0.7254 | Val Align: 2.2982 | Val Total Loss: 4.6378
+Epoch 15/30 | Train Loss: 2.2070 (Fused Cox: 1.9772, CT Cox: 3.0467, PA Cox: 3.0249, PAMT Align: 2.2979) | Train C-index: 0.8842 | Val Loss: 4.8489 | Val C-index: 0.7144 | Val Align: 2.2992 | Val Total Loss: 5.0788
+Epoch 16/30 | Train Loss: 2.1883 (Fused Cox: 1.9606, CT Cox: 3.0249, PA Cox: 3.0124, PAMT Align: 2.2768) | Train C-index: 0.8908 | Val Loss: 4.9248 | Val C-index: 0.7182 | Val Align: 2.2845 | Val Total Loss: 5.1533
+Epoch 17/30 | Train Loss: 2.0443 (Fused Cox: 1.8186, CT Cox: 3.0483, PA Cox: 3.0321, PAMT Align: 2.2566) | Train C-index: 0.9059 | Val Loss: 4.9723 | Val C-index: 0.7231 | Val Align: 2.2458 | Val Total Loss: 5.1968
+Epoch 18/30 | Train Loss: 1.9251 (Fused Cox: 1.6969, CT Cox: 3.0276, PA Cox: 3.0169, PAMT Align: 2.2824) | Train C-index: 0.9183 | Val Loss: 5.1686 | Val C-index: 0.7114 | Val Align: 2.2470 | Val Total Loss: 5.3933
+Epoch 19/30 | Train Loss: 1.9327 (Fused Cox: 1.7061, CT Cox: 3.0335, PA Cox: 3.0250, PAMT Align: 2.2660) | Train C-index: 0.9131 | Val Loss: 5.0947 | Val C-index: 0.7089 | Val Align: 2.2713 | Val Total Loss: 5.3218
+Early stopping at epoch 19
+Fold 4 best C-index: 0.7294
+
+Extra survival metrics:
+cutoff_from_train_median: -1.210237
+n_test: 144
+n_high_risk: 72
+n_low_risk: 72
+n_event_test: 51
+logrank_stat: 21.276472
+logrank_p: 0.000004
+auc_36m: 0.789210
+auc_60m: 0.697713
+HR_high_vs_low: 4.081752
+HR_95CI_lower: 2.134932
+HR_95CI_upper: 7.803855
+cox_p: 0.000021
+Fold 4 | Train Loss: 5.0022 | Train C-index: 0.8681 | Val Loss: 4.5127 | Val C-index: 0.7294
+
+==================================================
+5-Fold CV Summary
+==================================================
+  Train C-index: 0.8720 ± 0.0488
+  Val C-index: 0.7553 ± 0.0198
+  gap: 0.1167 ± 0.0540
+  auc_36m: 0.7945 ± 0.0239
+  auc_60m: 0.7763 ± 0.0542

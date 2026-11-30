@@ -1,0 +1,131 @@
+{
+  "version": "pact_v8",
+  "task": "ct",
+  "imported_completed_training": true,
+  "protocol": "ordinary5fold; own validation C-index selects checkpoint; max30/patience10",
+  "source_results": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image",
+  "source_checkpoints": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/checkpoints/image",
+  "source_log": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/logs/image.log",
+  "target_results": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4",
+  "target_checkpoints": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4",
+  "target_log": "/home/gly001/cqj/pa_ct_surv/logs/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4.log",
+  "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+  "note": "source_run_config.yaml and experiment_completed.json preserve original training provenance",
+  "files": [
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/run_config.yaml",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/run_config.yaml",
+      "sha256": "8794786a8aaa3d68055710dce78c6fe6c907a41d20aab626fc96e7e5465da78f"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/metrics.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/metrics.csv",
+      "sha256": "0674cbfeedf7cd63e63aa8076d20c66a4c86e1c52f648720d671926041672694"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/experiment_completed.json",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/experiment_completed.json",
+      "sha256": "57fd3dc7aaa801640f96ce85d3e7f914ea9080b2d25ffc05d3ecb716c5da3a22"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_0/train_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_0/train_predictions.csv",
+      "sha256": "ca4dab90e96301059e7934d6f592f832b78431cb0f37dc97f54042365d90277d"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_0/val_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_0/val_predictions.csv",
+      "sha256": "a7b0eafac2d3eaef3e1046c7324d68ff6391a74fa7c1ccea6f96685d93e5e96b"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_0/km_high_vs_low.png",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_0/km_high_vs_low.png",
+      "sha256": "4af712ad0a05817ddeaa68c1cc278e659048877adc864b4cbaea24c1d96c7fc5"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_1/train_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_1/train_predictions.csv",
+      "sha256": "5b3fdad9d5523cde1ab82d51db12bd2b2d1d20c25825694e7df399109b761bfc"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_1/val_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_1/val_predictions.csv",
+      "sha256": "91db2d400f4c3d1a6313026ca26fb6ac4a290ec8fffde875dcedefac133348ec"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_1/km_high_vs_low.png",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_1/km_high_vs_low.png",
+      "sha256": "578c4018f711b954cba75b72a0f0a23d7c7b5939d36af565ce76a66a333d8155"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_2/train_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_2/train_predictions.csv",
+      "sha256": "f91aa9ea96d451870e7467fa91cc8f7e5e57e8f559141ddec1974d29ba2b7cbe"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_2/val_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_2/val_predictions.csv",
+      "sha256": "1b424181792d705abb1ec912dcd023c1eef28e75ee69f91a1656ef890634c47f"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_2/km_high_vs_low.png",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_2/km_high_vs_low.png",
+      "sha256": "5b147bf01d8d5ef951b074c9bd646c9634b8bde8e9c495322903743762f15c29"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_3/train_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_3/train_predictions.csv",
+      "sha256": "af314e1350fed2b7f84358bd2ad59b5ec86f88c6959df34494c05f7ca5c019c4"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_3/val_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_3/val_predictions.csv",
+      "sha256": "cc5d84deab5ad980a94d4f3731b61a6ff666e74b47ed0bdd9ef03c12610f72ae"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_3/km_high_vs_low.png",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_3/km_high_vs_low.png",
+      "sha256": "aa9d2eb4cfd86bfa69ea848dac083acaad5f6968a1bce878e5468502ef3344a5"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_4/train_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_4/train_predictions.csv",
+      "sha256": "c092b3d7c78bdb71922f514797c1f26003a5dddc09732dbe24af86a6001f50e1"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_4/val_predictions.csv",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_4/val_predictions.csv",
+      "sha256": "2b0e5d0037e339e1f73bbb3321f5d05602cfe9a731968c39c79a94563706ed72"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/image/fold_4/km_high_vs_low.png",
+      "target": "/home/gly001/cqj/pa_ct_surv/results/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_4/km_high_vs_low.png",
+      "sha256": "df5491337ea2e592548871bdbf341c4e8d307bb792e4d659412c976f5b423b30"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/checkpoints/image/fold_0/best_model.pth",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_0/best_model.pth",
+      "sha256": "01d3074aa9223a0fa856a6a488a95409a1981b920e7394230c5b81073571fe7c"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/checkpoints/image/fold_1/best_model.pth",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_1/best_model.pth",
+      "sha256": "d2d9ea88bf4a68040ee41b5b2101377ecbd34040936b83fdc878fb227fa2fbd6"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/checkpoints/image/fold_2/best_model.pth",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_2/best_model.pth",
+      "sha256": "fc4d0ed45caa8b7af2fec6f7f39b42943080d0fb787d8755cdd706610db26f36"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/checkpoints/image/fold_3/best_model.pth",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_3/best_model.pth",
+      "sha256": "b129294c32ef0e5afcfc28a6e8b95de6203421b754281466578a90ba40ac58de"
+    },
+    {
+      "source": "/home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/checkpoints/image/fold_4/best_model.pth",
+      "target": "/home/gly001/cqj/pa_ct_surv/checkpoints/pact_v8/ct/roi64_resnet18_dropout0.25_epochs30_bs32_lr1e-4_blr1e-5_wd5e-4/fold_4/best_model.pth",
+      "sha256": "45177aa0b211a1ae37e1a9ff4187fe76f5869b55841ffd312365958ecb6e1478"
+    }
+  ]
+}

@@ -255,3 +255,112 @@ def cv_fold_indices(samples, fold, n_splits=5):
     if len(fold_train_indices) + len(validation_indices) != len(train_indices):
         raise ValueError("CV folds must cover exactly the development set")
     return fold_train_indices, validation_indices
+
+
+def radiomics_feature_groups(feature_names, grouping='class'):
+    """Partition ordered columns by seven classes or thirteen sources, without duplicates."""
+    classes = ('shape', 'firstorder', 'glcm', 'glrlm', 'glszm', 'gldm', 'ngtdm')
+    sources = ('original', 'log-sigma-1-0-mm-3D', 'log-sigma-2-0-mm-3D', 'log-sigma-3-0-mm-3D',
+               'wavelet-LLL', 'wavelet-LLH', 'wavelet-LHL', 'wavelet-LHH',
+               'wavelet-HLL', 'wavelet-HLH', 'wavelet-HHL', 'wavelet-HHH')
+    if grouping not in {'class', 'source'} or len(set(feature_names)) != len(feature_names):
+        raise ValueError('Require unique feature names and class/source grouping')
+    groups = {key: [] for key in (classes if grouping == 'class' else ('shape', *sources))}
+    for index, name in enumerate(feature_names):
+        parts = name.split('_', 2)
+        if (len(parts) != 3 or parts[0] not in sources or parts[1] not in classes
+                or (parts[1] == 'shape' and parts[0] != 'original')):
+            raise ValueError(f'Unsupported Radiomics feature: {name}')
+        key = parts[1] if grouping == 'class' or parts[1] == 'shape' else parts[0]
+        groups[key].append(index)
+    if any(not indices for indices in groups.values()):
+        raise ValueError('Every Radiomics group must contain at least one feature')
+    return groups
+
+
+def load_radiomics_cohort(csv_path):
+    """Read saved patient identities, survival outcomes and folds for Radiomics training."""
+    data = pd.read_csv(csv_path, dtype={'pa_id': str, 'ct_id': str})
+    required = ['pa_id', 'ct_id', 'time', 'event', 'split']
+    if not set(required).issubset(data) or data[required].isna().any().any() or data.empty:
+        raise ValueError('Incomplete patient identities, survival labels or folds')
+    for key in ('pa_id', 'ct_id'):
+        data[key] = data[key].str.strip()
+        if data[key].eq('').any() or data[key].duplicated().any():
+            raise ValueError(f'Require one nonempty, unique {key} per patient')
+        if data[key].map(lambda value: Path(value).name != value or value in {'.', '..'}).any():
+            raise ValueError(f'Invalid patient identifier: {key}')
+    data[required[2:]] = data[required[2:]].apply(pd.to_numeric, errors='raise')
+    if not np.isfinite(data[required[2:]]).all().all() or (data.time < 0).any() or not data.event.isin([0, 1]).all():
+        raise ValueError('Require finite nonnegative survival times and binary events')
+    if set(data.split) != set(range(5)):
+        raise ValueError('Require saved folds 0..4; no new split or held-out test')
+    data = data[required + (['pa_path'] if 'pa_path' in data else [])].copy()
+    data['case_id'] = data.ct_id
+    return data
+
+
+class RadiomicsDataset(Dataset):
+    """Fixed input columns; Z-score is fitted on the current training patients."""
+
+    def __init__(self, samples, features, train_indices):
+        from sklearn.pipeline import Pipeline
+        from sklearn.preprocessing import StandardScaler
+
+        if len(samples) != len(features) or not samples.index.equals(features.index):
+            raise ValueError('Feature rows must match cohort rows in exactly the same order')
+        if not np.isfinite(features.to_numpy()).all():
+            raise ValueError('Radiomics features must be finite')
+        self.samples = samples
+        self.preprocessor = Pipeline([('scale', StandardScaler().fit(features.iloc[train_indices]))])
+        scaled = self.preprocessor.transform(features).astype(np.float32)
+        if not np.isfinite(scaled).all():
+            raise ValueError('Nonfinite standardized Radiomics features')
+        self.features = torch.from_numpy(scaled)
+
+    def __len__(self):
+        return len(self.samples)
+
+    def __getitem__(self, idx):
+        row = self.samples.iloc[idx]
+        return (self.features[idx], torch.tensor(row['event'], dtype=torch.long),
+                torch.tensor(row['time'], dtype=torch.float32), row['case_id'])
+
+
+class RadiomicsPaDataset(RadiomicsDataset):
+    """Same-row CT/WSI pairing; keep the small fixed Top25 bags in CPU memory."""
+
+    def __init__(self, samples, features, train_indices):
+        super().__init__(samples, features, train_indices)
+        if 'pa_path' not in samples or samples.pa_path.isna().any():
+            raise ValueError('Paired Radiomics training requires pa_path in the cohort CSV')
+        self.path_features = [load_path_feature(path, 1280) for path in samples.pa_path]
+        if any(tuple(bag.shape) != (25, 1280) for bag in self.path_features):
+            raise ValueError('Expected exactly 25 EAGLE patches with 1280 features per patient')
+
+    def __getitem__(self, idx):
+        ct, event, time, case_id = super().__getitem__(idx)
+        return ct, self.path_features[idx], event, time, case_id
+
+
+def load_radiomics_features(feature_file, cohort):
+    """Match the reusable prefiltered table by CT ID; never change the saved folds."""
+    import hashlib
+    import json
+
+    path = Path(feature_file)
+    data = pd.read_csv(path, dtype={'ct_id': str}, float_precision='round_trip')
+    if 'ct_id' not in data or data.ct_id.isna().any() or data.ct_id.duplicated().any():
+        raise ValueError('Radiomics table must contain one nonempty ct_id per row')
+    manifest = path.parent / 'filtering_manifest.json'
+    if manifest.is_file() and path.name == 'features_filtered.csv':
+        saved = json.loads(manifest.read_text())
+        if saved['features_sha256'] != hashlib.sha256(path.read_bytes()).hexdigest():
+            raise ValueError('Filtered Radiomics checksum differs from preprocessing manifest')
+    missing = set(cohort.ct_id) - set(data.ct_id)
+    if missing:
+        raise ValueError(f'Missing Radiomics for {len(missing)} cohort patients: {sorted(missing)[:10]}; check failed_cases.json')
+    features = data.set_index('ct_id').loc[cohort.ct_id].reset_index(drop=True)
+    if features.shape[1] == 0 or not np.isfinite(features.to_numpy(dtype=float)).all():
+        raise ValueError('Require nonempty finite prefiltered Radiomics features')
+    return features

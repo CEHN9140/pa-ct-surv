@@ -1,0 +1,36 @@
+adaptation: PyTorch; Adam; mini-batches/merged tail; Breslow ties; validation C-index
+  selection
+batch_size: 32
+checkpoint_root: /home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/checkpoints/radiomics
+cohort_csv: /home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/data/all_label_roi64.csv
+cohort_sha256: 3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72
+device: cpu
+dropout: 0.25
+feature_file: /home/gly001/cqj/data/lung_cancer/ct/radiomics/features_filtered.csv
+feature_sha256: 03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492
+hidden_dims:
+- 128
+- 64
+intensity_note: No extra clipping or normalization; upstream HU provenance is unknown
+lr: 0.0001
+model: deepsurv
+n_events: 251
+n_features: 413
+n_patients: 721
+num_epochs: 30
+official_source: https://github.com/jaredleekatzman/DeepSurv/blob/master/deepsurv/deep_surv.py
+patience: 10
+protocol: saved five-fold CV; validation C-index selects checkpoint; not nested CV
+results_root: /home/gly001/cqj/pa_ct_surv/tests/29_balanced_ct_standard_cv/private/results/radiomics
+seed: 123
+survival_loss: cox
+validation_note: Prefiltered whole-CT-cohort X; exploratory evaluation; train-only
+  Z-score
+versions:
+  joblib: 1.5.0
+  numpy: 1.26.4
+  pandas: 2.2.2
+  scikit-learn: 1.6.1
+  scikit-survival: 0.25.0
+  torch: 2.6.0+cu118
+weight_decay: 0.0005

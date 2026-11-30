@@ -7,7 +7,7 @@ import torch
 from sksurv.metrics import concordance_index_censored
 
 from cox_utils import evaluate_survival
-from loss import survival_loss
+from loss import survival_loss, risk_set_listwise_kd, mse_distill_loss
 from dataset import CT_Dataset, build_dataloader, resolve_data_dir, cv_splits
 from utils import seed_everything, save_run_config, save_cv_results, build_ct_optimizer
 from model.build import CT_Model
@@ -24,6 +24,7 @@ def train_ct(
     device,
     fold,
     checkpoint_dir,
+    teacher_risks=None,
 ):
     best_cindex = -np.inf
     best_state = None
@@ -34,9 +35,10 @@ def train_ct(
     for epoch in range(1, args.num_epochs + 1):
         model.train()
         train_losses = []
+        cox_losses, kd_losses = [], []
         train_risks_np, train_times_np, train_events_np = [], [], []
         for batch in train_loader:
-            ct, event, time, _ = batch
+            ct, event, time, case_ids = batch
             risk = model(ct.to(device, non_blocking=True))
             train_risks_np.extend(risk.detach().cpu().numpy().reshape(-1).tolist())
             train_times_np.extend(time.detach().cpu().numpy().reshape(-1).tolist())
@@ -44,6 +46,22 @@ def train_ct(
                 event.detach().cpu().numpy().reshape(-1).astype(int).tolist()
             )
             loss = criterion(risk, time.to(device), event.to(device))
+            if teacher_risks is not None:
+                targets = risk.new_tensor([teacher_risks[case] for case in case_ids])
+                mode = getattr(args, 'distill_mode', 'listwise_kd')
+                if mode == 'mse':
+                    kd = mse_distill_loss(risk.reshape(-1), targets.reshape(-1))
+                elif mode == 'listwise_kd':
+                    kd = risk_set_listwise_kd(risk, targets, time.to(device), event.to(device),
+                                             temperature=getattr(args, "kd_temperature", 1.))
+                else:
+                    raise ValueError(f'Unknown Radiomics distillation mode: {mode}')
+                cox_losses.append(loss.item())
+                kd_losses.append(kd.item())
+                kd_loss = args.alpha_kd * kd
+                loss = kd_loss if getattr(args, 'kd_only', False) else loss + kd_loss
+                if not torch.isfinite(loss):
+                    raise FloatingPointError('Nonfinite Radiomics student loss')
             optimizer.zero_grad()
             loss.backward()
             optimizer.step()
@@ -86,9 +104,11 @@ def train_ct(
         )
         val_cindex = float(val_cindex)
 
+        parts = (f" (Cox: {np.mean(cox_losses):.4f}, KD: {np.mean(kd_losses):.4f})"
+                 if teacher_risks is not None else "")
         print(
             f"Epoch {epoch}/{args.num_epochs} | "
-            f"Train Loss: {avg_loss:.4f} | Train C-index: {train_cindex:.4f} | "
+            f"Train Loss: {avg_loss:.4f}{parts} | Train C-index: {train_cindex:.4f} | "
             f"Val Loss: {val_loss:.4f} | Val C-index: {val_cindex:.4f}"
         )
 
