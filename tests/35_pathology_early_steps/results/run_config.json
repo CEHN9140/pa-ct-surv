@@ -1,0 +1,15 @@
+{
+  "model": "EAGLE Top25 Virchow2 CLS + ordinary ABMIL, raw features",
+  "seed": 123,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "cox_batch_size": 32,
+  "epochs": 30,
+  "early_stopping": false,
+  "schedule": "epoch0; epoch1 steps1,2,4,8,12,end; all later epoch ends",
+  "selection": "none; fixed30epochs; diagnostic only; validation does not alter training",
+  "initialization": "new downstream weights; fixed public patch features",
+  "eval": "same-checkpoint eval-mode full Train/Val; RNG state restored after evaluation",
+  "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72"
+}

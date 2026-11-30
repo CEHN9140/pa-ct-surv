@@ -1,0 +1,32 @@
+alignment_weight: 0.0
+batch_size: 32
+cohort_csv: /home/gly001/cqj/pa_ct_surv/data/pact_v8/trident_uni/all_label_roi64.csv
+cohort_sha256: f7091bd0dd9b14e1f690b353ababc196bede2a04b8585b0b355574cd25704551
+cox_batch_size: 32
+device: cuda:0
+dropout: 0.25
+feature_file: /home/gly001/cqj/data/lung_cancer/ct/radiomics/features_filtered.csv
+fusion_type: crossattention
+groups: 8
+initialization: New trainable modules, no project unimodal checkpoints
+lambda_ct: 0.0
+lambda_pa: 0.0
+lr: 0.0001
+model: GroupTeacher
+num_epochs: 30
+pa_l2_normalize: false
+pa_model: abmil
+patches_per_group: 25
+patience: 10
+protocol: v8 saved 5 folds, outer validation selects epoch, exploratory
+radiomics_grouping: class
+sampling: training each cluster <=25 per epoch; evaluation all patches per cluster
+seed: 123
+sharing: All morphology branches share parameters; no cluster identity embedding
+source_sha256:
+  data.py: aa14f6456747f53d8d4c8e012593da021b832e5c2424b55cec0e664102d2721f
+  grouped_model.py: 8e1db24b31c141ac7d2bb5c7b83b5ccb3f9b3fe11d2041ded1e47fd5a177339e
+  run.py: 6e350ebb9f193be03e47a38723bcb4e869f3bed83ed41b41a15b813bc1abc1a4
+  test_experiment.py: 1a27e54dc630c28047ada15aa1733f807ce6ce0d6b201798ae51d973c19b1665
+survival_loss: cox
+weight_decay: 0.0005

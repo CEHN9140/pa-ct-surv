@@ -1,0 +1,35 @@
+alignment_weight: 0.0
+attention_dropout: 0.25 after weights, same as baseline; marginals hold before dropout
+  and in eval
+batch_size: 32
+cohort_csv: /home/gly001/cqj/pa_ct_surv/data/pact_v8/eagle_top25/all_label_roi64.csv
+cohort_sha256: 3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72
+cox_batch_size: 32
+device: cuda:0
+dropout: 0.25
+epsilon: 0.1
+feature_file: /home/gly001/cqj/data/lung_cancer/ct/radiomics/features_filtered.csv
+feature_sha256: 03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492
+fusion_type: crossattention
+initialization: new trainable modules; no project unimodal checkpoint
+lambda_ct: 0.0
+lambda_pa: 0.0
+lr: 0.0001
+model: OTTeacher
+num_epochs: 30
+pa_l2_normalize: false
+pa_model: abmil
+patience: 10
+protocol: v8 saved5folds; validation C-index selects epoch; exploratory
+radiomics_grouping: class
+reader_mode: ot
+seed: 123
+similarity: cosine of MHA internal projected Q/K; softmax uses cosine/0.1
+source_sha256:
+  ot_model.py: 19ccbe2f1290a934e90eb963378361d5975b32598bbe54f2eece93abaaa87ab2
+  run.py: dacc5fa4a5761f7a10abc13e3213adcd3f5c7dbf661b2209b39d895f7d839c54
+  test_ot.py: 20330be8867037175be215515b7738ddbcd80dddf8350539906d06bb03c44b3b
+survival_loss: cox
+transport: uniform a=1/25,b=1/7; output weights=25P; log Sinkhorn 50..200 iterations,
+  absolute marginal tolerance1e-4
+weight_decay: 0.0005

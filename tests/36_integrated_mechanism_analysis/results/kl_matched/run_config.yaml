@@ -1,0 +1,29 @@
+alpha_kd: 10.0
+arm: kl_matched
+batch_size: 32
+cohort_csv: /home/gly001/cqj/pa_ct_surv/data/pact_v8/eagle_top25/all_label_roi64.csv
+cohort_sha256: 3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72
+device: cuda:0
+distill_mode: listwise_kd
+dropout: 0.25
+feature_sha256: 03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492
+initialization: new downstream weights, no project unimodal initialization
+kd_only: false
+kd_temperature: 8.0
+lr: 0.0001
+n_events: 251
+n_patients: 721
+num_epochs: 30
+patience: 10
+protocol: v8 saved5folds, validation C-index chooses epoch, exploratory
+seed: 123
+source_sha256:
+  analyze_existing.py: 79cc61635c18dad9d2fa1a29ca7c323e7812a576feb7022426b989b3a0f4ca5c
+  finish.py: 6f9e1e24a18b79d308d992280fd045884d20d56bd9c0643a8936867ebefd7259
+  launch.py: 152baea37404f60f75b47daac1784ca4887e670171ffb5787141b7d24018a9dd
+  models.py: b54314aff7256939421b5ede72c634c8719d0f1d6bc072f88963f5de8208780f
+  run_arm.py: ea6e7e72eb3dcbe3b65115196138dd21d6d161b563392652385a0b75f98dfca2
+  test_suite.py: bfcf8ddad1c67f320e851c05f463ac816b5327413efa920d95dc68dac5ae026d
+survival_loss: cox
+teacher_results: /home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4_pamtalignk2_w10
+weight_decay: 0.0005
