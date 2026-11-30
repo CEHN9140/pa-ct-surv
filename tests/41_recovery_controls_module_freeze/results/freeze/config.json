@@ -1,0 +1,22 @@
+{
+  "folds": 5,
+  "patients": 721,
+  "events": 251,
+  "seed": 123,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "cox_batch_size": 32,
+  "fork_epoch": 5,
+  "total_epochs": 30,
+  "arms": [
+    "baseline",
+    "freeze_patch",
+    "freeze_attention",
+    "freeze_post"
+  ],
+  "initialization": "new weights per fold; same diagnostic checkpoint for branches; no teacher/student initialization",
+  "optimizer": "preserve common epoch5 Adam states, no reset",
+  "selection": "fixed endpoints, no validation selection",
+  "freeze": "requires_grad False only; dropout stays active"
+}
