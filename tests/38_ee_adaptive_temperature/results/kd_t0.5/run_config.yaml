@@ -1,0 +1,25 @@
+arm: kd_t0.5
+batch_size: 32
+cohort_sha256: 3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72
+cox_batch_size: 32
+distillation_weight: 10.0
+dropout: 0.25
+feature_sha256: 03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492
+initialization: new downstream modules, fixed public patch features; no trained unimodal
+  initialization
+loss: Cox + 10*T^2*KL, unchanged risk-set KD
+lr: 0.0001
+num_epochs: 30
+patience: 10
+protocol: v8 saved five folds, validation C-index selects epoch, exploratory
+seed: 123
+source_sha256:
+  finish.py: f7594589c48c49d3108a69e21e808a640f00667a6cf06e088b8af0ec840d34ea
+  launch.py: 63d759f3e2849f4cfe2e5a9bd7e282080dc03b0bff4e3335ca6cdde2176058e4
+  models.py: bc494d0f7cf7fb5e67bcf44b6faf85d61524de0e30e32a466081a0358ad94e2e
+  run.py: e070b8a9d369f31b58321cb8991fa164f3f2bf3dd462c858cf5cad4cae732766
+  test_studies.py: 21bb8e17ce7ffdf076c6264beeca1f761b423698f7880a58533dd119541ab101
+survival_loss: cox
+teacher: /home/gly001/cqj/pa_ct_surv/results/pact_v8/pact_radiomics/eagle_top25_radiomics_crossattention_class_pal20_dropout0.25_epochs30_coxbs32_lr1e-4_wd5e-4_pamtalignk2_w10
+temperature: 0.5
+weight_decay: 0.0005

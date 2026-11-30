@@ -1,0 +1,217 @@
+CV cohort: 721 | Held-out test: 0
+5-fold CV uses all samples; no held-out test set
+Model: DeepSurv | Device: cuda:0 | Epochs: 30 | Batch: 32 | LR: 0.0001 | Weight Decay: 0.0005 | Dropout: 0.25
+CT input: 413 -> 128 -> 64 -> 1 | Patience: 10 | Seed: 123
+CV cohort: 721 | Held-out test: 0
+5-fold CV uses all samples; no held-out test set
+
+Fold 0 | Train 576 | Val 145
+Epoch 1/30 | Train Loss: 12.7921 (Cox: 3.3748, KD: 0.9417) | Train C-index: 0.5889 | Val Loss: 4.1342 | Val C-index: 0.7444
+Epoch 2/30 | Train Loss: 10.0879 (Cox: 3.2744, KD: 0.6814) | Train C-index: 0.6560 | Val Loss: 4.1402 | Val C-index: 0.7525
+Epoch 3/30 | Train Loss: 8.9067 (Cox: 3.2876, KD: 0.5619) | Train C-index: 0.6856 | Val Loss: 4.1637 | Val C-index: 0.7422
+Epoch 4/30 | Train Loss: 8.4000 (Cox: 3.1212, KD: 0.5279) | Train C-index: 0.6837 | Val Loss: 4.1518 | Val C-index: 0.7426
+Epoch 5/30 | Train Loss: 7.6540 (Cox: 3.0755, KD: 0.4578) | Train C-index: 0.6794 | Val Loss: 4.1405 | Val C-index: 0.7470
+Epoch 6/30 | Train Loss: 7.4699 (Cox: 3.0526, KD: 0.4417) | Train C-index: 0.6979 | Val Loss: 4.1085 | Val C-index: 0.7566
+Epoch 7/30 | Train Loss: 6.9780 (Cox: 3.0101, KD: 0.3968) | Train C-index: 0.6948 | Val Loss: 4.1206 | Val C-index: 0.7513
+Epoch 8/30 | Train Loss: 7.2976 (Cox: 3.0430, KD: 0.4255) | Train C-index: 0.6977 | Val Loss: 4.1462 | Val C-index: 0.7434
+Epoch 9/30 | Train Loss: 6.6627 (Cox: 2.9322, KD: 0.3731) | Train C-index: 0.7152 | Val Loss: 4.1668 | Val C-index: 0.7414
+Epoch 10/30 | Train Loss: 7.0901 (Cox: 3.0560, KD: 0.4034) | Train C-index: 0.7052 | Val Loss: 4.1994 | Val C-index: 0.7235
+Epoch 11/30 | Train Loss: 6.8770 (Cox: 2.9601, KD: 0.3917) | Train C-index: 0.7149 | Val Loss: 4.1993 | Val C-index: 0.7227
+Epoch 12/30 | Train Loss: 6.2544 (Cox: 2.9489, KD: 0.3306) | Train C-index: 0.7051 | Val Loss: 4.1806 | Val C-index: 0.7296
+Epoch 13/30 | Train Loss: 6.2010 (Cox: 2.8522, KD: 0.3349) | Train C-index: 0.7183 | Val Loss: 4.1920 | Val C-index: 0.7259
+Epoch 14/30 | Train Loss: 5.9466 (Cox: 2.8619, KD: 0.3085) | Train C-index: 0.7214 | Val Loss: 4.2185 | Val C-index: 0.7137
+Epoch 15/30 | Train Loss: 6.1529 (Cox: 2.8597, KD: 0.3293) | Train C-index: 0.7100 | Val Loss: 4.2197 | Val C-index: 0.7117
+Epoch 16/30 | Train Loss: 5.6973 (Cox: 2.8929, KD: 0.2804) | Train C-index: 0.7202 | Val Loss: 4.2196 | Val C-index: 0.7147
+Early stopping at epoch 16
+Fold 0 best C-index: 0.7566
+
+Extra survival metrics:
+cutoff_from_train_median: 0.220045
+n_test: 145
+n_high_risk: 77
+n_low_risk: 68
+n_event_test: 50
+logrank_stat: 20.507059
+logrank_p: 0.000006
+auc_36m: 0.792433
+auc_60m: 0.779174
+HR_high_vs_low: 4.364051
+HR_95CI_lower: 2.175452
+HR_95CI_upper: 8.754474
+cox_p: 0.000034
+Fold 0 | Train Loss: 5.6974 | Train C-index: 0.7298 | Val Loss: 4.1085 | Val C-index: 0.7566
+
+Fold 1 | Train 577 | Val 144
+Epoch 1/30 | Train Loss: 10.3643 (Cox: 3.2339, KD: 0.7130) | Train C-index: 0.5809 | Val Loss: 4.3689 | Val C-index: 0.6964
+Epoch 2/30 | Train Loss: 8.9738 (Cox: 3.1123, KD: 0.5861) | Train C-index: 0.6598 | Val Loss: 4.3424 | Val C-index: 0.7227
+Epoch 3/30 | Train Loss: 8.4874 (Cox: 3.2060, KD: 0.5281) | Train C-index: 0.6782 | Val Loss: 4.3320 | Val C-index: 0.7255
+Epoch 4/30 | Train Loss: 6.6345 (Cox: 2.9217, KD: 0.3713) | Train C-index: 0.6908 | Val Loss: 4.3253 | Val C-index: 0.7305
+Epoch 5/30 | Train Loss: 6.4291 (Cox: 2.9201, KD: 0.3509) | Train C-index: 0.6952 | Val Loss: 4.3235 | Val C-index: 0.7345
+Epoch 6/30 | Train Loss: 6.5353 (Cox: 2.9197, KD: 0.3616) | Train C-index: 0.7139 | Val Loss: 4.3145 | Val C-index: 0.7354
+Epoch 7/30 | Train Loss: 6.8429 (Cox: 3.1902, KD: 0.3653) | Train C-index: 0.6745 | Val Loss: 4.3204 | Val C-index: 0.7349
+Epoch 8/30 | Train Loss: 6.5073 (Cox: 2.9805, KD: 0.3527) | Train C-index: 0.6921 | Val Loss: 4.3282 | Val C-index: 0.7349
+Epoch 9/30 | Train Loss: 6.4735 (Cox: 2.9621, KD: 0.3511) | Train C-index: 0.7060 | Val Loss: 4.3278 | Val C-index: 0.7343
+Epoch 10/30 | Train Loss: 6.0587 (Cox: 2.9235, KD: 0.3135) | Train C-index: 0.7089 | Val Loss: 4.3250 | Val C-index: 0.7366
+Epoch 11/30 | Train Loss: 6.1459 (Cox: 2.9292, KD: 0.3217) | Train C-index: 0.7156 | Val Loss: 4.3211 | Val C-index: 0.7370
+Epoch 12/30 | Train Loss: 6.4225 (Cox: 2.8941, KD: 0.3528) | Train C-index: 0.7178 | Val Loss: 4.3304 | Val C-index: 0.7350
+Epoch 13/30 | Train Loss: 5.8831 (Cox: 3.0290, KD: 0.2854) | Train C-index: 0.7075 | Val Loss: 4.3358 | Val C-index: 0.7335
+Epoch 14/30 | Train Loss: 5.5774 (Cox: 2.8763, KD: 0.2701) | Train C-index: 0.7010 | Val Loss: 4.3384 | Val C-index: 0.7331
+Epoch 15/30 | Train Loss: 5.6235 (Cox: 2.9057, KD: 0.2718) | Train C-index: 0.7328 | Val Loss: 4.3344 | Val C-index: 0.7335
+Epoch 16/30 | Train Loss: 5.4173 (Cox: 2.8610, KD: 0.2556) | Train C-index: 0.7173 | Val Loss: 4.3318 | Val C-index: 0.7316
+Epoch 17/30 | Train Loss: 5.6937 (Cox: 2.9228, KD: 0.2771) | Train C-index: 0.7099 | Val Loss: 4.3395 | Val C-index: 0.7307
+Epoch 18/30 | Train Loss: 5.3990 (Cox: 2.8776, KD: 0.2521) | Train C-index: 0.7278 | Val Loss: 4.3409 | Val C-index: 0.7278
+Epoch 19/30 | Train Loss: 5.1952 (Cox: 2.8768, KD: 0.2318) | Train C-index: 0.7202 | Val Loss: 4.3347 | Val C-index: 0.7274
+Epoch 20/30 | Train Loss: 5.2529 (Cox: 2.9223, KD: 0.2331) | Train C-index: 0.7093 | Val Loss: 4.3301 | Val C-index: 0.7284
+Epoch 21/30 | Train Loss: 4.7776 (Cox: 2.8277, KD: 0.1950) | Train C-index: 0.7277 | Val Loss: 4.3245 | Val C-index: 0.7305
+Early stopping at epoch 21
+Fold 1 best C-index: 0.7370
+
+Extra survival metrics:
+cutoff_from_train_median: 0.145840
+n_test: 144
+n_high_risk: 71
+n_low_risk: 73
+n_event_test: 51
+logrank_stat: 27.999332
+logrank_p: 0.000000
+auc_36m: 0.766205
+auc_60m: 0.783137
+HR_high_vs_low: 5.101725
+HR_95CI_lower: 2.609893
+HR_95CI_upper: 9.972671
+cox_p: 0.000002
+Fold 1 | Train Loss: 5.6043 | Train C-index: 0.7436 | Val Loss: 4.3211 | Val C-index: 0.7370
+
+Fold 2 | Train 577 | Val 144
+Epoch 1/30 | Train Loss: 14.7371 (Cox: 3.3670, KD: 1.1370) | Train C-index: 0.5828 | Val Loss: 4.3146 | Val C-index: 0.6859
+Epoch 2/30 | Train Loss: 10.2130 (Cox: 3.1487, KD: 0.7064) | Train C-index: 0.6577 | Val Loss: 4.3312 | Val C-index: 0.7162
+Epoch 3/30 | Train Loss: 9.6282 (Cox: 3.0506, KD: 0.6578) | Train C-index: 0.6919 | Val Loss: 4.3267 | Val C-index: 0.7263
+Epoch 4/30 | Train Loss: 8.9071 (Cox: 2.9437, KD: 0.5963) | Train C-index: 0.6879 | Val Loss: 4.3625 | Val C-index: 0.7261
+Epoch 5/30 | Train Loss: 8.6855 (Cox: 2.9396, KD: 0.5746) | Train C-index: 0.7119 | Val Loss: 4.3468 | Val C-index: 0.7263
+Epoch 6/30 | Train Loss: 8.1822 (Cox: 2.9823, KD: 0.5200) | Train C-index: 0.7192 | Val Loss: 4.3274 | Val C-index: 0.7229
+Epoch 7/30 | Train Loss: 8.1706 (Cox: 3.0479, KD: 0.5123) | Train C-index: 0.6888 | Val Loss: 4.3174 | Val C-index: 0.7213
+Epoch 8/30 | Train Loss: 7.8558 (Cox: 2.9385, KD: 0.4917) | Train C-index: 0.7131 | Val Loss: 4.3253 | Val C-index: 0.7279
+Epoch 9/30 | Train Loss: 7.7526 (Cox: 2.9479, KD: 0.4805) | Train C-index: 0.7249 | Val Loss: 4.3384 | Val C-index: 0.7261
+Epoch 10/30 | Train Loss: 8.2166 (Cox: 2.9764, KD: 0.5240) | Train C-index: 0.7093 | Val Loss: 4.3164 | Val C-index: 0.7249
+Epoch 11/30 | Train Loss: 7.3607 (Cox: 2.9291, KD: 0.4432) | Train C-index: 0.7198 | Val Loss: 4.2948 | Val C-index: 0.7263
+Epoch 12/30 | Train Loss: 7.1029 (Cox: 2.8332, KD: 0.4270) | Train C-index: 0.7257 | Val Loss: 4.3064 | Val C-index: 0.7253
+Epoch 13/30 | Train Loss: 7.1541 (Cox: 2.8433, KD: 0.4311) | Train C-index: 0.7317 | Val Loss: 4.3072 | Val C-index: 0.7299
+Epoch 14/30 | Train Loss: 7.7518 (Cox: 3.0097, KD: 0.4742) | Train C-index: 0.7130 | Val Loss: 4.3064 | Val C-index: 0.7289
+Epoch 15/30 | Train Loss: 6.7881 (Cox: 2.9040, KD: 0.3884) | Train C-index: 0.7222 | Val Loss: 4.3078 | Val C-index: 0.7305
+Epoch 16/30 | Train Loss: 6.9681 (Cox: 2.8714, KD: 0.4097) | Train C-index: 0.7330 | Val Loss: 4.3369 | Val C-index: 0.7309
+Epoch 17/30 | Train Loss: 7.0250 (Cox: 2.8591, KD: 0.4166) | Train C-index: 0.7372 | Val Loss: 4.3726 | Val C-index: 0.7293
+Epoch 18/30 | Train Loss: 7.1990 (Cox: 2.9880, KD: 0.4211) | Train C-index: 0.7276 | Val Loss: 4.3204 | Val C-index: 0.7265
+Epoch 19/30 | Train Loss: 6.4799 (Cox: 2.8721, KD: 0.3608) | Train C-index: 0.7178 | Val Loss: 4.3162 | Val C-index: 0.7255
+Epoch 20/30 | Train Loss: 6.7178 (Cox: 2.8608, KD: 0.3857) | Train C-index: 0.7210 | Val Loss: 4.3414 | Val C-index: 0.7269
+Epoch 21/30 | Train Loss: 6.3265 (Cox: 2.7794, KD: 0.3547) | Train C-index: 0.7493 | Val Loss: 4.3637 | Val C-index: 0.7277
+Epoch 22/30 | Train Loss: 5.9979 (Cox: 2.7662, KD: 0.3232) | Train C-index: 0.7433 | Val Loss: 4.3992 | Val C-index: 0.7285
+Epoch 23/30 | Train Loss: 6.1239 (Cox: 2.7510, KD: 0.3373) | Train C-index: 0.7508 | Val Loss: 4.3737 | Val C-index: 0.7283
+Epoch 24/30 | Train Loss: 5.9593 (Cox: 2.8004, KD: 0.3159) | Train C-index: 0.7322 | Val Loss: 4.3607 | Val C-index: 0.7283
+Epoch 25/30 | Train Loss: 6.1423 (Cox: 2.7552, KD: 0.3387) | Train C-index: 0.7434 | Val Loss: 4.3248 | Val C-index: 0.7269
+Epoch 26/30 | Train Loss: 6.1106 (Cox: 2.7630, KD: 0.3348) | Train C-index: 0.7476 | Val Loss: 4.3275 | Val C-index: 0.7261
+Early stopping at epoch 26
+Fold 2 best C-index: 0.7309
+
+Extra survival metrics:
+cutoff_from_train_median: 0.090605
+n_test: 144
+n_high_risk: 75
+n_low_risk: 69
+n_event_test: 49
+logrank_stat: 16.325180
+logrank_p: 0.000053
+auc_36m: 0.769175
+auc_60m: 0.765726
+HR_high_vs_low: 3.544817
+HR_95CI_lower: 1.842618
+HR_95CI_upper: 6.819497
+cox_p: 0.000150
+Fold 2 | Train Loss: 5.5345 | Train C-index: 0.7628 | Val Loss: 4.3369 | Val C-index: 0.7309
+
+Fold 3 | Train 577 | Val 144
+Epoch 1/30 | Train Loss: 14.2814 (Cox: 3.3125, KD: 1.0969) | Train C-index: 0.6173 | Val Loss: 4.5760 | Val C-index: 0.6764
+Epoch 2/30 | Train Loss: 11.7140 (Cox: 3.0056, KD: 0.8708) | Train C-index: 0.6796 | Val Loss: 4.5178 | Val C-index: 0.6990
+Epoch 3/30 | Train Loss: 11.7650 (Cox: 3.1850, KD: 0.8580) | Train C-index: 0.6728 | Val Loss: 4.4689 | Val C-index: 0.7110
+Epoch 4/30 | Train Loss: 10.7461 (Cox: 3.0343, KD: 0.7712) | Train C-index: 0.6831 | Val Loss: 4.4564 | Val C-index: 0.7211
+Epoch 5/30 | Train Loss: 10.6876 (Cox: 3.0178, KD: 0.7670) | Train C-index: 0.7099 | Val Loss: 4.4616 | Val C-index: 0.7226
+Epoch 6/30 | Train Loss: 10.7515 (Cox: 3.0250, KD: 0.7727) | Train C-index: 0.7071 | Val Loss: 4.4776 | Val C-index: 0.7197
+Epoch 7/30 | Train Loss: 10.0349 (Cox: 3.0040, KD: 0.7031) | Train C-index: 0.7065 | Val Loss: 4.4681 | Val C-index: 0.7215
+Epoch 8/30 | Train Loss: 9.6765 (Cox: 2.8552, KD: 0.6821) | Train C-index: 0.7237 | Val Loss: 4.4869 | Val C-index: 0.7186
+Epoch 9/30 | Train Loss: 8.7726 (Cox: 2.8332, KD: 0.5939) | Train C-index: 0.7286 | Val Loss: 4.4867 | Val C-index: 0.7205
+Epoch 10/30 | Train Loss: 9.0268 (Cox: 2.7761, KD: 0.6251) | Train C-index: 0.7278 | Val Loss: 4.4888 | Val C-index: 0.7209
+Epoch 11/30 | Train Loss: 8.5086 (Cox: 2.9915, KD: 0.5517) | Train C-index: 0.7369 | Val Loss: 4.4681 | Val C-index: 0.7221
+Epoch 12/30 | Train Loss: 9.1095 (Cox: 2.8054, KD: 0.6304) | Train C-index: 0.7341 | Val Loss: 4.4574 | Val C-index: 0.7226
+Epoch 13/30 | Train Loss: 9.1608 (Cox: 2.9007, KD: 0.6260) | Train C-index: 0.7215 | Val Loss: 4.4591 | Val C-index: 0.7211
+Epoch 14/30 | Train Loss: 8.5382 (Cox: 2.7586, KD: 0.5780) | Train C-index: 0.7438 | Val Loss: 4.4721 | Val C-index: 0.7215
+Epoch 15/30 | Train Loss: 8.5584 (Cox: 2.8660, KD: 0.5692) | Train C-index: 0.7414 | Val Loss: 4.4528 | Val C-index: 0.7232
+Epoch 16/30 | Train Loss: 8.0649 (Cox: 2.7616, KD: 0.5303) | Train C-index: 0.7481 | Val Loss: 4.4529 | Val C-index: 0.7252
+Epoch 17/30 | Train Loss: 8.5841 (Cox: 2.8849, KD: 0.5699) | Train C-index: 0.7228 | Val Loss: 4.4524 | Val C-index: 0.7211
+Epoch 18/30 | Train Loss: 8.6351 (Cox: 2.7922, KD: 0.5843) | Train C-index: 0.7328 | Val Loss: 4.4674 | Val C-index: 0.7174
+Epoch 19/30 | Train Loss: 7.8405 (Cox: 2.8003, KD: 0.5040) | Train C-index: 0.7495 | Val Loss: 4.4799 | Val C-index: 0.7151
+Epoch 20/30 | Train Loss: 8.1508 (Cox: 2.8186, KD: 0.5332) | Train C-index: 0.7284 | Val Loss: 4.4817 | Val C-index: 0.7170
+Epoch 21/30 | Train Loss: 8.1263 (Cox: 2.8162, KD: 0.5310) | Train C-index: 0.7380 | Val Loss: 4.4943 | Val C-index: 0.7155
+Epoch 22/30 | Train Loss: 8.3674 (Cox: 2.7976, KD: 0.5570) | Train C-index: 0.7346 | Val Loss: 4.4814 | Val C-index: 0.7151
+Epoch 23/30 | Train Loss: 6.8117 (Cox: 2.6445, KD: 0.4167) | Train C-index: 0.7722 | Val Loss: 4.4965 | Val C-index: 0.7147
+Epoch 24/30 | Train Loss: 7.3221 (Cox: 2.7804, KD: 0.4542) | Train C-index: 0.7545 | Val Loss: 4.5177 | Val C-index: 0.7133
+Epoch 25/30 | Train Loss: 7.3543 (Cox: 2.7229, KD: 0.4631) | Train C-index: 0.7648 | Val Loss: 4.5341 | Val C-index: 0.7118
+Epoch 26/30 | Train Loss: 7.4674 (Cox: 2.7929, KD: 0.4675) | Train C-index: 0.7520 | Val Loss: 4.5234 | Val C-index: 0.7110
+Early stopping at epoch 26
+Fold 3 best C-index: 0.7252
+
+Extra survival metrics:
+cutoff_from_train_median: 0.213583
+n_test: 144
+n_high_risk: 59
+n_low_risk: 85
+n_event_test: 50
+logrank_stat: 26.419321
+logrank_p: 0.000000
+auc_36m: 0.767421
+auc_60m: 0.743951
+HR_high_vs_low: 4.264654
+HR_95CI_lower: 2.341073
+HR_95CI_upper: 7.768775
+cox_p: 0.000002
+Fold 3 | Train Loss: 5.5064 | Train C-index: 0.7694 | Val Loss: 4.4529 | Val C-index: 0.7252
+
+Fold 4 | Train 577 | Val 144
+Epoch 1/30 | Train Loss: 22.4171 (Cox: 3.3086, KD: 1.9108) | Train C-index: 0.5711 | Val Loss: 5.1282 | Val C-index: 0.6672
+Epoch 2/30 | Train Loss: 20.1129 (Cox: 3.1391, KD: 1.6974) | Train C-index: 0.6588 | Val Loss: 4.9028 | Val C-index: 0.6927
+Epoch 3/30 | Train Loss: 17.3309 (Cox: 3.0341, KD: 1.4297) | Train C-index: 0.6975 | Val Loss: 4.8499 | Val C-index: 0.6950
+Epoch 4/30 | Train Loss: 16.5160 (Cox: 2.9006, KD: 1.3615) | Train C-index: 0.7024 | Val Loss: 4.7937 | Val C-index: 0.6923
+Epoch 5/30 | Train Loss: 16.2434 (Cox: 2.9621, KD: 1.3281) | Train C-index: 0.7164 | Val Loss: 4.7725 | Val C-index: 0.6925
+Epoch 6/30 | Train Loss: 16.5179 (Cox: 3.0079, KD: 1.3510) | Train C-index: 0.7250 | Val Loss: 4.7421 | Val C-index: 0.6883
+Epoch 7/30 | Train Loss: 16.8754 (Cox: 3.0038, KD: 1.3872) | Train C-index: 0.7149 | Val Loss: 4.6974 | Val C-index: 0.6863
+Epoch 8/30 | Train Loss: 16.1259 (Cox: 2.9697, KD: 1.3156) | Train C-index: 0.7142 | Val Loss: 4.6571 | Val C-index: 0.6870
+Epoch 9/30 | Train Loss: 15.3108 (Cox: 2.8307, KD: 1.2480) | Train C-index: 0.7313 | Val Loss: 4.6488 | Val C-index: 0.6935
+Epoch 10/30 | Train Loss: 15.8931 (Cox: 2.8721, KD: 1.3021) | Train C-index: 0.7423 | Val Loss: 4.6421 | Val C-index: 0.6910
+Epoch 11/30 | Train Loss: 15.1750 (Cox: 2.8671, KD: 1.2308) | Train C-index: 0.7435 | Val Loss: 4.6303 | Val C-index: 0.6887
+Epoch 12/30 | Train Loss: 15.5390 (Cox: 2.9393, KD: 1.2600) | Train C-index: 0.7326 | Val Loss: 4.6211 | Val C-index: 0.6889
+Epoch 13/30 | Train Loss: 14.7350 (Cox: 2.8309, KD: 1.1904) | Train C-index: 0.7286 | Val Loss: 4.6294 | Val C-index: 0.6859
+Early stopping at epoch 13
+Fold 4 best C-index: 0.6950
+
+Extra survival metrics:
+cutoff_from_train_median: 0.304652
+n_test: 144
+n_high_risk: 69
+n_low_risk: 75
+n_event_test: 51
+logrank_stat: 11.440066
+logrank_p: 0.000719
+auc_36m: 0.737024
+auc_60m: 0.678191
+HR_high_vs_low: 2.633604
+HR_95CI_lower: 1.468881
+HR_95CI_upper: 4.721874
+cox_p: 0.001151
+Fold 4 | Train Loss: 5.6626 | Train C-index: 0.7440 | Val Loss: 4.8499 | Val C-index: 0.6950
+
+==================================================
+5-Fold CV Summary
+==================================================
+  Train C-index: 0.7499 ± 0.0160
+  Val C-index: 0.7289 ± 0.0224
+  gap: 0.0210 ± 0.0313
+  auc_36m: 0.7665 ± 0.0197
+  auc_60m: 0.7500 ± 0.0430
