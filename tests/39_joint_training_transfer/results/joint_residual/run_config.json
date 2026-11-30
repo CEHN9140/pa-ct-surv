@@ -1,0 +1,18 @@
+{
+  "num_epochs": 30,
+  "patience": 10,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "batch_size": 32,
+  "dropout": 0.25,
+  "seed": 123,
+  "survival_loss": "cox",
+  "alpha_kd": 10.0,
+  "kd_temperature": 8.0,
+  "distill_mode": "listwise_kd",
+  "arm": "joint_residual",
+  "initialization": "new downstream modules; no trained unimodal initialization",
+  "teacher_targets": "training-prediction mean0 SD1, one source per condition",
+  "joint_calibration": "training patients only, refreshed per epoch",
+  "protocol": "v8 saved5folds, validation chooses epoch"
+}
