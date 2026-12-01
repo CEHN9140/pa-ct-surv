@@ -1,0 +1,36 @@
+{
+  "study": "teacher",
+  "folds": 5,
+  "patients": 721,
+  "events": 251,
+  "seed": 123,
+  "fork_epoch": 5,
+  "total_epochs": 30,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "cox_batch_size": 32,
+  "pamt_weight": 10,
+  "rank": null,
+  "lowrank_scaling": 1,
+  "teacher_freezes": {
+    "freeze_ct": [
+      "ct_encoders"
+    ],
+    "freeze_query": [
+      "pa_projection"
+    ],
+    "freeze_cross": [
+      "coattn"
+    ],
+    "freeze_fusion": [
+      "fusion"
+    ],
+    "freeze_inputs": [
+      "pa_branch.compression",
+      "ct_encoders"
+    ]
+  },
+  "selection": "fixed epoch30, no validation rank/module/checkpoint selection",
+  "initialization": "teacher own joint epoch5 state, originally new downstream modules; no trained unimodal initialization"
+}
