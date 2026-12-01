@@ -1,0 +1,24 @@
+{
+  "arm": "fixed_pca",
+  "folds": 5,
+  "seed": 123,
+  "patients": 721,
+  "events": 251,
+  "epochs": 30,
+  "record_epochs": [
+    0,
+    1,
+    3,
+    5,
+    10,
+    20,
+    30
+  ],
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "cox_batch_size": 32,
+  "selection": "fixed epoch30, no validation selection",
+  "pca": "training-only centered PCA, no scaling/whitening/ReLU",
+  "input": "EAGLE Top25 raw1280; not UNI"
+}
