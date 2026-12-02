@@ -1,0 +1,42 @@
+{
+  "seed": 123,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "max_epochs": 30,
+  "patience": 10,
+  "cohort": "unchanged v8,721 patients/251 events",
+  "stratified_group": 128,
+  "student_group": 32,
+  "teacher_source": "test47 joint PAMT10 select/refit; no outerVal epoch selection",
+  "probability_cuts": [
+    24,
+    60
+  ],
+  "probability_weights": [
+    1,
+    10
+  ],
+  "student_controls": [
+    "cox_only",
+    "mse10",
+    "listwise10_T8"
+  ],
+  "baseline_refresh": "own train-only Breslow before every epoch and final eval, detached",
+  "stratified_selection": "within-known-batch STOP concordance for both arms",
+  "student_selection": "global STOP concordance",
+  "initialization": "new networks; no project unimodal warm-start",
+  "source_sha256": {
+    "tests/49_stratified_cox/test_losses.py": "530e00947c74b660f49cc1471d96ed5b10f9a7ccdc3f69b819fbabc23bab7dd3",
+    "tests/49_stratified_cox/losses.py": "aafacf458b86624c96fb3b46ba01848041a0e4dd6950c9c1676695b0c19d5d3a",
+    "tests/49_stratified_cox/common.py": "1d647643316dfa2cc4fdddff8dd14afcaf2784f1d37e32c8b7995882eba0dc21",
+    "tests/49_stratified_cox/run.py": "93fef8828b00f9f77eb233ed5e300928fd4f3d6431a72d9a9b7980453c4794ff",
+    "tests/49_stratified_cox/finish.py": "18ddc748cff1735b64a1d186ad89636d6bc872f72017b0241a7b87b55a29b45c",
+    "tests/49_stratified_cox/launch.py": "c1ee765e28c00d7509dcfc25daaf90a69ff0dadab7268a726ba0200faa3ae1ef",
+    "tests/50_cox_probability_kd/test_probability.py": "212d58680b78e5ffe81020c813c2f2a46c1fb9ae9137eae7cd3cf7f32b42eadc",
+    "tests/50_cox_probability_kd/probability.py": "5a27e1dfde9aa4b5825728861ffa27d235c69b2f5875fc7c820df09475a5e570",
+    "tests/50_cox_probability_kd/targets.py": "4c8f13fd21d0d163b363cece6d5da577a8bf8db86e99eb13f2aa6f477eb60694",
+    "tests/50_cox_probability_kd/run.py": "ceeb01203160deb51cd94e3daddca5612ab3b404577cafa64a922bf12d2b86ff",
+    "tests/50_cox_probability_kd/finish.py": "6e5e7d3ff798a82ee34b7d95b86fa8ee19630f47cf17cd0a4f8b5e953119b42c"
+  }
+}
