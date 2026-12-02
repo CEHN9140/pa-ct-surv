@@ -1,0 +1,36 @@
+{
+  "patients": 721,
+  "events": 251,
+  "seed": 123,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "cox_group": 32,
+  "cox_large_group": 128,
+  "cuts": [
+    24,
+    60
+  ],
+  "horizon": 60,
+  "collection_counts": {
+    "第二批": 440,
+    "第一批": 280,
+    "补充": 1
+  },
+  "source_audit_sha256": "1997175090918524d08f382b1c939b0f496008438b9af5f9ad8d160349fd7035",
+  "initialization": "new downstream weights; fixed public patch features; no project unimodal warm-start",
+  "phase": "46 first;47 and48 independent; strict PH followup from full-size inner-selected47 risks",
+  "source_sha256": {
+    "tests/46_batch_analysis/test_design.py": "6693a0753c515b2daf0d2266481f07cb62a9ead70e831ba3e18983f6fc64603a",
+    "tests/46_batch_analysis/shared.py": "92164ef0d54eca8909b38eb84f76c262329a6bb6ef6a89f2cab838185f06584b",
+    "tests/46_batch_analysis/analyze.py": "34a96f0307bb494aef6f508963656a3cff07322cb8ed05c94d27514117c195d4",
+    "tests/46_batch_analysis/launch.py": "7844668df22cb56cf5501a7c490bb0b305896209a20ab002ad1d121712be8a91",
+    "tests/47_learning_curve/run.py": "4ba0aad6555ca82c28c94b725a809688d88d71419984d8a12a0d8ca0ff4dc826",
+    "tests/47_learning_curve/finish.py": "437f5838c8a7a81821e07f30e0db5864f41bda51a21692e5455cca13b7b1be06",
+    "tests/48_survival_objective/test_objective.py": "39399e810634555fcbe23c760254b4733e1830eafeb474d5c9481a13ec3e2291",
+    "tests/48_survival_objective/objective.py": "70df5c9d616fea5684b67282acf6df619d6c35850583409ce2c3c95ff8a1ef79",
+    "tests/48_survival_objective/run.py": "0564cb5e13eb625e8079f57f17979869d5c63b121d526a9c68470fd901db11ab",
+    "tests/48_survival_objective/test_models.py": "7f6d0c706c48d517d2d1225d639c0e4963406da9c5da989e723e8ea8596efe9a",
+    "tests/48_survival_objective/finish.py": "b9063ea762e2b73f3058101940a03837a74ddfaeac2755e76391fe4735d7134e"
+  }
+}
