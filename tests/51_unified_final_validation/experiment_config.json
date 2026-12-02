@@ -1,0 +1,47 @@
+{
+  "seeds": [
+    123,
+    456,
+    789
+  ],
+  "methods": [
+    "pa_ridge",
+    "pa_abmil",
+    "ct_ridge",
+    "ct_deepsurv",
+    "risk_average",
+    "teacher_cross",
+    "teacher_pamt",
+    "student_self_kl",
+    "student_mse",
+    "student_kl"
+  ],
+  "student_noKD_alias": "ct_deepsurv",
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "max_epochs": 30,
+  "patience": 10,
+  "cox_batch_size": 32,
+  "kd_weight": 10,
+  "kd_temperature": 8,
+  "teacher_alignment": 10,
+  "patient_folds": "unchanged v8,721 patients/251 events",
+  "inner_split": "fixed47n100 FIT/STOP shared by all seeds",
+  "deterministic_readers": "PA mean Ridge and CT Ridge, one fit per outer fold, not3 independent fits",
+  "initialization": "public fixed features/new weights; no downstream unimodal warm-start",
+  "reuse_seed123": [
+    "pa_abmil",
+    "ct_deepsurv",
+    "teacher_pamt",
+    "student_mse",
+    "student_kl"
+  ],
+  "source_sha256": {
+    "test_unified.py": "6f7445a8e49b448e7dc8e61154291582230946964789a3098158bfe1291bec68",
+    "unified.py": "ffc004e817db421fc8159ec4ecf0df4412fe92744164a6796faab6f55b46beb0",
+    "run.py": "ed854c9eb833b66b692a2cdfd838328e14571ae60935cc46e321aa0a904646c8",
+    "finish.py": "2742ee9f0add13b0a00f4dc470a7f6f7c2334d0803bd993920e303360eef23f7",
+    "launch.py": "2f6e6fb13116f506e60ca9095557bf27d7015ef6762855b2e4147f32fe06cc98"
+  }
+}
