@@ -12,7 +12,7 @@ def main():
     ap.add_argument('--home',type=Path,required=True)
     home=ap.parse_args().home
     folders=sorted((home/'results').iterdir())
-    expected=7 if home.name.startswith('52_') else 5
+    expected=7 if home.name.startswith('52_') else 3
     assert len(folders)==expected
     frames=[]
     for p in folders:

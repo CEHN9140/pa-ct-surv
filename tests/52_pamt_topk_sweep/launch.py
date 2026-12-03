@@ -40,7 +40,7 @@ def main():
         if code:
             status(state='preparation_failed',exit_code=code)
             return
-    values=list(range(1,8)) if a.kind=='topk' else [10,50,100,200,500]
+    values=list(range(1,8)) if a.kind=='topk' else [10,50,100]
     pending=list(values)
     running={}
     codes={}

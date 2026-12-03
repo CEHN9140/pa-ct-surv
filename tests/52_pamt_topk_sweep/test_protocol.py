@@ -26,7 +26,7 @@ class ProtocolTests(unittest.TestCase):
             self.assertEqual(n,m)
             if p.grad is not None:
                 torch.testing.assert_close(p.grad,q.grad,rtol=0,atol=0)
-        for count in [10,50,100,200,500]:
+        for count in [10,50,100]:
             with torch.no_grad():
                 out=candidate(ct,torch.randn(1,count,1280))
             self.assertTrue(all(torch.isfinite(x).all() for x in out))

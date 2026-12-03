@@ -24,8 +24,8 @@ def main():
             assert h['features'].shape[1]==1280
             counts.append(len(h['features']))
     report=dict(complete=True,patients=len(counts),source=str(SOURCE),feature_extraction=False,
-        patch_counts=[10,50,100,200,500],
-        insufficient={str(k):sum(n<k for n in counts) for k in [10,50,100,200,500]},
+        patch_counts=[10,50,100],
+        insufficient={str(k):sum(n<k for n in counts) for k in [10,50,100]},
         verification='existing_features_verification.json')
     (HERE/'preflight.json').write_text(json.dumps(report,indent=2))
     if not args.preflight:

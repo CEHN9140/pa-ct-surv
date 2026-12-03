@@ -71,7 +71,7 @@ def main():
     ap.add_argument('--smoke', action='store_true')
     a = ap.parse_args()
     k, count = (a.value, 25) if a.kind == 'topk' else (2, a.value)
-    if not 1 <= k <= 7 or count not in [10,25,50,100,200,500]:
+    if not 1 <= k <= 7 or count not in [10,25,50,100]:
         ap.error('Unsupported setting')
     home = HERE if a.kind == 'topk' else PATCH_HOME
     tag = f'topk_{k}' if a.kind == 'topk' else f'patches_{count}'
