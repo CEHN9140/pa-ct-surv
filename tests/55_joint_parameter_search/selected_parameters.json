@@ -1,0 +1,61 @@
+{
+  "scope": "Best observed under approved staged candidate grid; not global/unbiased validation",
+  "scoring": "Four equal mean ranks; train enters as positive Train-Val gap",
+  "best_teacher": {
+    "name": "teacher_p25_k6_w10",
+    "kind": "teacher",
+    "patches": 25,
+    "topk": 6,
+    "pamt": 10.0,
+    "reused": true,
+    "results": "/home/gly001/cqj/pa_ct_surv/tests/52_pamt_topk_sweep/results/topk_6",
+    "checkpoints": "/home/gly001/cqj/pa_ct_surv/tests/52_pamt_topk_sweep/checkpoints/topk_6"
+  },
+  "best_student": {
+    "name": "student_teacher_p25_k6_w10_a20_t4",
+    "kind": "student",
+    "teacher": "teacher_p25_k6_w10",
+    "patches": 25,
+    "topk": 6,
+    "pamt": 10.0,
+    "kd": 20.0,
+    "temperature": 4.0,
+    "reused": false,
+    "teacher_targets": "/home/gly001/cqj/pa_ct_surv/tests/55_joint_parameter_search/private/teacher_targets/teacher_p25_k6_w10",
+    "results": "/home/gly001/cqj/pa_ct_surv/tests/55_joint_parameter_search/results/student_teacher_p25_k6_w10_a20_t4",
+    "checkpoints": "/home/gly001/cqj/pa_ct_surv/tests/55_joint_parameter_search/checkpoints/student_teacher_p25_k6_w10_a20_t4"
+  },
+  "teacher_for_best_student": {
+    "name": "teacher_p25_k6_w10",
+    "kind": "teacher",
+    "patches": 25,
+    "topk": 6,
+    "pamt": 10.0,
+    "reused": true,
+    "results": "/home/gly001/cqj/pa_ct_surv/tests/52_pamt_topk_sweep/results/topk_6",
+    "checkpoints": "/home/gly001/cqj/pa_ct_surv/tests/52_pamt_topk_sweep/checkpoints/topk_6"
+  },
+  "joint_parameters": {
+    "eagle_patches": 25,
+    "pamt_topk": 6,
+    "pamt_weight": 10.0,
+    "kd_weight": 20.0,
+    "kl_temperature": 4.0
+  },
+  "teacher_metrics": {
+    "train_cindex": 0.8474128553436284,
+    "val_cindex": 0.7555473308306476,
+    "auc_36m": 0.7997262604036185,
+    "auc_60m": 0.7771735302933699,
+    "positive_gap": 0.0918655245129808,
+    "score": 6.75
+  },
+  "student_metrics": {
+    "train_cindex": 0.7462627248088921,
+    "val_cindex": 0.729056679148052,
+    "auc_36m": 0.7668776904460816,
+    "auc_60m": 0.7499095994544673,
+    "positive_gap": 0.017206045660840164,
+    "score": 2.75
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "device": "cuda",
+  "seed": 123,
+  "teacher_patch_counts": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "teacher_pamt_topks": [
+    2,
+    6
+  ],
+  "teacher_pamt_weights": [
+    0.1,
+    5.0,
+    10.0
+  ],
+  "kd_weights": [
+    0.3,
+    1.0,
+    5.0,
+    10.0,
+    20.0
+  ],
+  "kl_temperatures": [
+    2.0,
+    4.0,
+    8.0
+  ],
+  "teacher_candidates": 24,
+  "reused_teacher_candidates": 7,
+  "new_teacher_fits": 85,
+  "selected_teachers": 2,
+  "student_candidates": 30,
+  "max_new_student_fits": 150,
+  "max_new_total_fits": 235,
+  "source_sha256": {
+    "analyze.py": "44c87ec2b0c64d5e2ce57c5cf3cedaa866287f285b15b3ea2472e31abce8671f",
+    "common.py": "e816b8d7f7e66ca3bb3d34d951b74a5ccbd63739246d62e9ed8348d609cab3f9",
+    "worker.py": "31efe3711286291ca7a0b99a85daf2960140d52896c82daf14652464bebda1d8",
+    "stages.py": "ec30f0c2b80894272d6229e4ed0649869da031ac64e4730ed14e40cee1aaf425",
+    "launch.py": "86e522aa8527d26d823c6b2d9f94fdac0d57189fdba82e40de8bf7c057719743",
+    "test_search.py": "0c77db364c1ed3cf98ea28a7fec10987ff26d5604f83c5e76e48987bea33aa2a",
+    "verify_smoke.py": "e57f061073e62538b166839a07877c62fe37a88caf4a7609f100cbd66be8555f"
+  },
+  "ranking": "equal average ranks: Val C, AUC36, AUC60 high; positive Train-Val gap low",
+  "selection": "Outer Val epoch/parameter selection; internal exploratory, not nested"
+}

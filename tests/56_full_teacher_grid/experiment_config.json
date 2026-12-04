@@ -1,0 +1,41 @@
+{
+  "patches": [
+    10,
+    25,
+    50,
+    100
+  ],
+  "topks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "pamt_weights": [
+    0.0,
+    0.1,
+    1.0,
+    5.0,
+    10.0,
+    20.0
+  ],
+  "device": "cuda",
+  "concurrency": 8,
+  "nominal_combinations": 168,
+  "unique_configurations": 144,
+  "reused_configurations": 32,
+  "new_training_fits": 560,
+  "seed": 123,
+  "source_sha256": {
+    "tests/56_full_teacher_grid/grid.py": "5cd338670a296cc7f9c7ffa2b1505972176b003c9f4bd04226e5dad72356b309",
+    "tests/56_full_teacher_grid/run.py": "b61868a5aa19e82e609439850cde849d94dfd9370ae3883f1ba391e01dfc52f5",
+    "tests/56_full_teacher_grid/launch.py": "cee25b514f7e416dccf205b118a3d081b3d587aaf95b2b8777716c6282f09a31",
+    "tests/56_full_teacher_grid/test_grid.py": "3f96305424c0266abfecaaa22189cc448675294cae42e1724528500b7e617e99",
+    "tests/55_joint_parameter_search/worker.py": "31efe3711286291ca7a0b99a85daf2960140d52896c82daf14652464bebda1d8",
+    "tests/55_joint_parameter_search/common.py": "8b650c0f35f7658412bee6ab5889742e42c76eacb167e33f2a955e2d40399f86",
+    "tests/52_pamt_topk_sweep/run.py": "1629dd9e2ea60662c4c23138fda27fd41a3a484add5ec415af0fdfeff35de87d"
+  }
+}
