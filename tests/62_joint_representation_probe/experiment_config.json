@@ -1,0 +1,40 @@
+{
+  "device": "cuda",
+  "seed": 123,
+  "encoder": "fresh joint Test58-B fused Cox only",
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "cox_batch_size": 32,
+  "max_epochs": 30,
+  "patience": 10,
+  "raw_pa": "mean of fixed EAGLE Top25 raw Virchow2 CLS1280",
+  "raw_ct": "existing filtered Radiomics413",
+  "learned_pa_dim": 256,
+  "learned_ct_dim": 256,
+  "alphas": [
+    100.0,
+    10.0,
+    1.0,
+    0.1,
+    0.01
+  ],
+  "readout": "Breslow event-mean Cox + half block-specific L2",
+  "readout_solver": "SciPy L-BFGS-B host control; analytic objective/gradient float64 CUDA",
+  "outer_protocol": "original 5-fold; no outer validation encoder/penalty selection",
+  "inner_protocol": "3-fold; each encoder selects budget using FIT/STOP inside inner Train then fresh refit",
+  "outer_encoder_budget": "predefined median of three inner selected budgets, rounded to integer",
+  "source_sha256": {
+    "protocol.py": "3d6d47741bb8fbfb9fcaf41f5f87c8c1f428159e005d144f5b35d1a7b41fa0c0",
+    "readout.py": "21b9bcea78232bdedd19ed334f1b86383599700aaad95f66c97197faf5b31942",
+    "encoder.py": "89fead0a680f4fbb263ce4c7dc9b640762159d1c28c3799e2c45c63ede0feade",
+    "test_probe.py": "5aa9e5f8c8f4e700803eef5d20d821604d38598b6a3c0cb287f68076e0365fb4",
+    "run.py": "90d22f9e689f6f0b766278b7abed4d51e70cebc6fcd28c74212a4d7a9e3b0a84",
+    "metrics.py": "eacac1f7d7cbd6135d84ad1aff23f8c70c6ff5b58189f99b35a52c1ce9f2c7f1",
+    "finish.py": "cefa92a0414142a782d72679172c91054a3246fceba389e807f33236a36432c1",
+    "publish.py": "b87e8aa3193180cdc14ef23792a2f65ab2d5c5e8ec476213c228133960d2c275",
+    "launch.py": "0ef679621d6400039f5871b7c651d3f81dfbf1c2becbfb5d6953703a2a7bb86a"
+  },
+  "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+  "feature_sha256": "03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492"
+}
