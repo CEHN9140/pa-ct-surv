@@ -1,0 +1,81 @@
+{
+  "device": "cuda",
+  "seed": 123,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "num_epochs": 30,
+  "patience": 10,
+  "batch_size": 32,
+  "cox_batch_size": 32,
+  "survival_loss": "cox",
+  "lambda_ct": 0.0,
+  "lambda_pa": 0.0,
+  "alignment_weight": 0.0,
+  "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+  "feature_sha256": "03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492",
+  "model": "NormalizedTeacher",
+  "risk_head": "256->128->1; hidden LayerNorm/ReLU/Dropout0.25",
+  "arms": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "pooling": "max along 25 joint tokens; token concat shared Linear512->256/ReLU/Dropout",
+  "normalization": "F.layer_norm over last 256 channels, eps1e-5, no affine parameters",
+  "pre_attention": "normalize Q and CT tokens used as Q/K/V only; direct pathology path remains raw until optional concat LN",
+  "pre_concat": "separately normalize direct raw Q and cross output H immediately before concat",
+  "pathology_pool": "use projected pathology queries [B,25,256]",
+  "initialization_matching": "shared upstream weights and post-construction RNG identical across arms; independent full training",
+  "auxiliary_outputs": "zero placeholders for trainer compatibility; no auxiliary heads",
+  "patch_order": "unchanged saved EAGLE Top25 feature row order",
+  "initialization": "all trainable modules new; no downstream unimodal weights",
+  "selection": "Outer Val C-index; first best; not nested CV",
+  "train_metric": "epoch log is online; final Train metrics recomputed in eval",
+  "radiomics_filter": "existing globally X-filtered 413 features; train-only Z-score",
+  "source_sha256": {
+    "protocol.py": "d4f6f0283eaecf335b981c45bf7b3f87ca2587f541a3b1a34e3f13d5976f973f",
+    "train.py": "f898b1a62391862ba7e261569384d02c20519f993a531bf9b7cb0e6fa32dea92",
+    "launch.py": "c00bb3805601af9c631b51e1b502b1736dcfb9d1596e0c6ca4976f27639f420b",
+    "audit.py": "673735b7465d5cbdb8f41767c40123f3fc73e41600cdd5b04f00b8477ede9d73",
+    "models.py": "f4543998efd56de36da71a2af0052698d82c92a9be4f84fb1cc7ca3baf0081f6",
+    "diagnostics.py": "f9cd1248dc6afc3fadef6522636771fc3558ffc85d873fd2b2f88b4ee75f29bb",
+    "test_models.py": "5513fb3b1c001b30fca77b9d14a33f5309ff2d80f28fdf530dc12e771d16e5a0",
+    "finish.py": "490fdd607528ca791792995f1b74f330c1d3de98f665123a9a83c3dbd5130ba9",
+    "publish.py": "8e97f265209a5b64530fb7671ad2b1031f1dfedc014e041a1118c2479c25202c"
+  },
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "n_patients": 721,
+  "n_events": 251,
+  "ct_groups": {
+    "shape": 6,
+    "firstorder": 89,
+    "glcm": 101,
+    "glrlm": 38,
+    "glszm": 79,
+    "gldm": 70,
+    "ngtdm": 30
+  },
+  "parallel_workers": 4,
+  "total_fits": 20,
+  "settings": {
+    "A": {
+      "pre_attention": false,
+      "pre_concat": false
+    },
+    "B": {
+      "pre_attention": true,
+      "pre_concat": false
+    },
+    "C": {
+      "pre_attention": false,
+      "pre_concat": true
+    },
+    "D": {
+      "pre_attention": true,
+      "pre_concat": true
+    }
+  },
+  "shared_model_sha256": "0a4a80fc4b037719f4c97e14f18f1555fa201f56f6e343504497c60c34bbdce4"
+}
