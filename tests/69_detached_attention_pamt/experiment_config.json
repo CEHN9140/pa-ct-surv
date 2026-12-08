@@ -1,0 +1,68 @@
+{
+  "device": "cuda",
+  "seed": 123,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "num_epochs": 30,
+  "patience": 10,
+  "batch_size": 32,
+  "cox_batch_size": 32,
+  "survival_loss": "cox",
+  "lambda_ct": 0.0,
+  "lambda_pa": 0.0,
+  "alignment_weight": 0.0,
+  "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+  "feature_sha256": "03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492",
+  "model": "DetachedTeacher",
+  "risk_head": "256->128->1; hidden LayerNorm/ReLU/Dropout0.25",
+  "arms": [
+    "E"
+  ],
+  "pooling": "max along 25 fused tokens, retaining 256 channels",
+  "fusion": "cat[Q,H] per token; shared Linear512->256/ReLU/Dropout then max pooling",
+  "alignment": "raw dot product before MHA Q/K projections; topK negative log probabilities SUM, no division by K",
+  "alignment_scale_note": "same unnormalized PAMT convention as thesis; different K also changes loss scale",
+  "reader": "learned softmax attention forward; detach internal projected Q/K before same SDPA kernel",
+  "attention_note": "equivalent to stopping gradient through attention weights; preserve Value/direct PA/PAMT gradients and attention dropout",
+  "pathology_pool": "use projected pathology queries [B,25,256]",
+  "initialization_matching": "shared upstream weights and post-construction RNG identical across arms; independent full training",
+  "auxiliary_outputs": "zero placeholders for trainer compatibility; no auxiliary heads",
+  "patch_order": "unchanged saved EAGLE Top25 feature row order",
+  "initialization": "all trainable modules new; no downstream unimodal weights",
+  "selection": "Outer Val C-index; first best; not nested CV",
+  "train_metric": "epoch log is online; final Train metrics recomputed in eval",
+  "radiomics_filter": "existing globally X-filtered 413 features; train-only Z-score",
+  "source_sha256": {
+    "protocol.py": "c6817dae70bfa7121cd9998b6ad81492ec672a602453b602edd5b0de637fa8ca",
+    "train.py": "12ccbd8b11b6c93db22010bfd27e4a6baf4ac69f6ff5bf2fe9c774e62a839b20",
+    "launch.py": "592878931fbf7e6440086acfd32657274548ab955bc3c14bf692c16cbbd7be84",
+    "publish.py": "480f48a432c7c698d858c41185863dee80d2f911aabf5e71bccbb7369c330d6f",
+    "audit.py": "f37f3f0550d78c98298d3ef87d3cb14649697cf48ee56afd6e8a032a1e7153ac",
+    "models.py": "015985978a773bac5d7b1b4ca5bdfa4d0262b1375a2fe58c979f4e1ea57a93ed",
+    "test_models.py": "ebe89fef50f540c1971f465cbf40012d93348b864bb9748504da9711d61a6621",
+    "finish.py": "c36a5487454af41cedb62cf541fb85b74ec52af0f71591c75c4d764a733745c9"
+  },
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "n_patients": 721,
+  "n_events": 251,
+  "ct_groups": {
+    "shape": 6,
+    "firstorder": 89,
+    "glcm": 101,
+    "glrlm": 38,
+    "glszm": 79,
+    "gldm": 70,
+    "ngtdm": 30
+  },
+  "parallel_workers": 5,
+  "new_fits": 5,
+  "reused_folds": 10,
+  "settings": {
+    "E": {
+      "topk": 4,
+      "alignment_weight": 0.1
+    }
+  },
+  "shared_model_sha256": "d38662ecc82d88333c1b500a77660248b6fa30f43315df54eea5c677054538a8"
+}
