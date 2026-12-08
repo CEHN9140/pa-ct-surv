@@ -1,0 +1,139 @@
+{
+  "device": "cuda",
+  "seed": 123,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "num_epochs": 30,
+  "patience": 10,
+  "batch_size": 32,
+  "cox_batch_size": 32,
+  "survival_loss": "cox",
+  "lambda_ct": 0.0,
+  "lambda_pa": 0.0,
+  "alignment_weight": 0.0,
+  "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+  "feature_sha256": "03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492",
+  "model": "TokenConcatMaxPAMT",
+  "risk_head": "256->128->1; hidden LayerNorm/ReLU/Dropout0.25",
+  "arms": [
+    "k1_w0.1",
+    "k1_w1",
+    "k1_w5",
+    "k1_w10",
+    "k2_w0.1",
+    "k2_w1",
+    "k2_w5",
+    "k2_w10",
+    "k4_w0.1",
+    "k4_w1",
+    "k4_w5",
+    "k4_w10",
+    "k7_w0.1",
+    "k7_w1",
+    "k7_w5",
+    "k7_w10"
+  ],
+  "pooling": "max along 25 fused tokens, retaining 256 channels",
+  "fusion": "cat[Q,H] per token; shared Linear512->256/ReLU/Dropout then max pooling",
+  "alignment": "raw dot product before MHA Q/K projections; topK negative log probabilities SUM, no division by K",
+  "alignment_scale_note": "same unnormalized PAMT convention as thesis; different K also changes loss scale",
+  "pathology_pool": "use projected pathology queries [B,25,256]",
+  "initialization_matching": "shared upstream weights and post-construction RNG identical across arms; independent full training",
+  "auxiliary_outputs": "zero placeholders for trainer compatibility; no auxiliary heads",
+  "patch_order": "unchanged saved EAGLE Top25 feature row order",
+  "initialization": "all trainable modules new; no downstream unimodal weights",
+  "selection": "Outer Val C-index; first best; not nested CV",
+  "train_metric": "epoch log is online; final Train metrics recomputed in eval",
+  "radiomics_filter": "existing globally X-filtered 413 features; train-only Z-score",
+  "source_sha256": {
+    "protocol.py": "7f8d043912dc6154b8fec1168a5b3ef6f91c1b4ffcc6a03310c1bfc35beac624",
+    "train.py": "0bdb26d1cb1d3556032461b4fcd183181236fd61ad23c990baf0548006bf911a",
+    "launch.py": "00321c74fff61177fe890932e6ef7d8855cebfad5d3a75ca3818451d2abd50d5",
+    "models.py": "d38662ecc82d88333c1b500a77660248b6fa30f43315df54eea5c677054538a8",
+    "finish.py": "dcc9e8ad453a099320a000e72571ac3464036169feb073e97a34855b2f593903",
+    "test_models.py": "67ca8b2b99048cc49f74e7d4618ccfbc7adf917dab7f2dffc054e61b40dc553a"
+  },
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "n_patients": 721,
+  "n_events": 251,
+  "ct_groups": {
+    "shape": 6,
+    "firstorder": 89,
+    "glcm": 101,
+    "glrlm": 38,
+    "glszm": 79,
+    "gldm": 70,
+    "ngtdm": 30
+  },
+  "parallel_workers": 16,
+  "total_fits": 80,
+  "settings": {
+    "k1_w0.1": {
+      "topk": 1,
+      "alignment_weight": 0.1
+    },
+    "k1_w1": {
+      "topk": 1,
+      "alignment_weight": 1.0
+    },
+    "k1_w5": {
+      "topk": 1,
+      "alignment_weight": 5.0
+    },
+    "k1_w10": {
+      "topk": 1,
+      "alignment_weight": 10.0
+    },
+    "k2_w0.1": {
+      "topk": 2,
+      "alignment_weight": 0.1
+    },
+    "k2_w1": {
+      "topk": 2,
+      "alignment_weight": 1.0
+    },
+    "k2_w5": {
+      "topk": 2,
+      "alignment_weight": 5.0
+    },
+    "k2_w10": {
+      "topk": 2,
+      "alignment_weight": 10.0
+    },
+    "k4_w0.1": {
+      "topk": 4,
+      "alignment_weight": 0.1
+    },
+    "k4_w1": {
+      "topk": 4,
+      "alignment_weight": 1.0
+    },
+    "k4_w5": {
+      "topk": 4,
+      "alignment_weight": 5.0
+    },
+    "k4_w10": {
+      "topk": 4,
+      "alignment_weight": 10.0
+    },
+    "k7_w0.1": {
+      "topk": 7,
+      "alignment_weight": 0.1
+    },
+    "k7_w1": {
+      "topk": 7,
+      "alignment_weight": 1.0
+    },
+    "k7_w5": {
+      "topk": 7,
+      "alignment_weight": 5.0
+    },
+    "k7_w10": {
+      "topk": 7,
+      "alignment_weight": 10.0
+    }
+  },
+  "shared_model_sha256": "0a4a80fc4b037719f4c97e14f18f1555fa201f56f6e343504497c60c34bbdce4",
+  "baseline_source": "tests/64_cross_fusion_pooling/results/token_concat_max"
+}
