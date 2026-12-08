@@ -1,0 +1,81 @@
+{
+  "device": "cuda",
+  "seed": 123,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "num_epochs": 30,
+  "patience": 10,
+  "batch_size": 32,
+  "cox_batch_size": 32,
+  "survival_loss": "cox",
+  "lambda_ct": 0.0,
+  "lambda_pa": 0.0,
+  "alignment_weight": 0.0,
+  "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+  "feature_sha256": "03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492",
+  "model": "LocalConditionalTeacher",
+  "risk_head": "256->128->1; hidden LayerNorm/ReLU/Dropout0.25",
+  "arms": [
+    "B",
+    "C"
+  ],
+  "pooling": "max along 25 fused tokens, retaining 256 channels",
+  "fusion": "cat[Q,H] per token; shared Linear512->256/ReLU/Dropout then max pooling",
+  "alignment": "raw dot product before MHA Q/K projections; topK negative log probabilities SUM, no division by K",
+  "alignment_scale_note": "same unnormalized PAMT convention as thesis; different K also changes loss scale",
+  "reader": "original MHA tau=1; unchanged from Test65",
+  "attention_note": "PAMT Top4 lambda0.1 unchanged; all gradients preserved",
+  "local_fusion_modes": {
+    "A": "baseline",
+    "B": "additive",
+    "C": "multiplicative"
+  },
+  "interaction_rank": 16,
+  "added_branch": "bias-free UP256->16, UC256->16, WO16->256; WO zero initialized; B sum / C elementwise product",
+  "parameter_control": "B and C each add 12288 parameters; additive branch can be absorbed into linear fusion, so parameter count is matched, not functional capacity",
+  "pathology_pool": "use projected pathology queries [B,25,256]",
+  "initialization_matching": "shared upstream weights and post-construction RNG identical across arms; independent full training",
+  "auxiliary_outputs": "zero placeholders for trainer compatibility; no auxiliary heads",
+  "patch_order": "unchanged saved EAGLE Top25 feature row order",
+  "initialization": "all trainable modules new; no downstream unimodal weights",
+  "selection": "Outer Val C-index; first best; not nested CV",
+  "train_metric": "epoch log is online; final Train metrics recomputed in eval",
+  "radiomics_filter": "existing globally X-filtered 413 features; train-only Z-score",
+  "source_sha256": {
+    "protocol.py": "d444256d68d003b3dd20a81e8a820ab44f371b65ddad3b0e297d7e1c4b97b5df",
+    "train.py": "58e6dda30ac0444baf67b7601f8098219f49dc33660a13d0536382f2f51df889",
+    "audit.py": "bdba8ef44862de4a4e071da3adcfde530b47e5e1fd0b37c09a99804ca050b963",
+    "launch.py": "b2a55c624380f8b95dec52e540cebfc123e127c29dc0e7bfb96a1ac58ac2a481",
+    "models.py": "5b6f8b6ffd27294b1af5b4d561f22d176c71070a081af38679a3ebfd1e0fffe6",
+    "test_models.py": "1159b8eeb078ec494fdd6093634ba035cba42410be2aed8e83755796feee7db7",
+    "diagnostics.py": "93a2f86ececf17b0496ad02d21c1cc110a22dbb4ef58d38993fe21457ac59083",
+    "finish.py": "02109302bbe40365341aae126a86b3e3219fbe5ec33dc7601c9b53c26ca01a8f"
+  },
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "n_patients": 721,
+  "n_events": 251,
+  "ct_groups": {
+    "shape": 6,
+    "firstorder": 89,
+    "glcm": 101,
+    "glrlm": 38,
+    "glszm": 79,
+    "gldm": 70,
+    "ngtdm": 30
+  },
+  "parallel_workers": 10,
+  "new_fits": 10,
+  "reused_folds": 5,
+  "settings": {
+    "B": {
+      "topk": 4,
+      "alignment_weight": 0.1
+    },
+    "C": {
+      "topk": 4,
+      "alignment_weight": 0.1
+    }
+  },
+  "shared_model_sha256": "d38662ecc82d88333c1b500a77660248b6fa30f43315df54eea5c677054538a8"
+}
