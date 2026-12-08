@@ -1,0 +1,78 @@
+{
+  "device": "cuda",
+  "seed": 123,
+  "lr": 0.0001,
+  "weight_decay": 0.0005,
+  "dropout": 0.25,
+  "num_epochs": 30,
+  "patience": 10,
+  "batch_size": 32,
+  "cox_batch_size": 32,
+  "survival_loss": "cox",
+  "lambda_ct": 0.0,
+  "lambda_pa": 0.0,
+  "alignment_weight": 0.0,
+  "cohort_sha256": "3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72",
+  "feature_sha256": "03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492",
+  "model": "TemperatureTeacher",
+  "risk_head": "256->128->1; hidden LayerNorm/ReLU/Dropout0.25",
+  "arms": [
+    "B",
+    "C"
+  ],
+  "pooling": "max along 25 fused tokens, retaining 256 channels",
+  "fusion": "cat[Q,H] per token; shared Linear512->256/ReLU/Dropout then max pooling",
+  "alignment": "raw dot product before MHA Q/K projections; topK negative log probabilities SUM, no division by K",
+  "alignment_scale_note": "same unnormalized PAMT convention as thesis; different K also changes loss scale",
+  "reader": "learned softmax(QK^T/(sqrt(d_head)*tau)); internal SDPA scale only",
+  "attention_note": "all gradients preserved; PAMT external dot product has unchanged temperature; attention dropout unchanged",
+  "attention_temperatures": {
+    "A": 1.0,
+    "B": 0.0625,
+    "C": 0.015625
+  },
+  "pathology_pool": "use projected pathology queries [B,25,256]",
+  "initialization_matching": "shared upstream weights and post-construction RNG identical across arms; independent full training",
+  "auxiliary_outputs": "zero placeholders for trainer compatibility; no auxiliary heads",
+  "patch_order": "unchanged saved EAGLE Top25 feature row order",
+  "initialization": "all trainable modules new; no downstream unimodal weights",
+  "selection": "Outer Val C-index; first best; not nested CV",
+  "train_metric": "epoch log is online; final Train metrics recomputed in eval",
+  "radiomics_filter": "existing globally X-filtered 413 features; train-only Z-score",
+  "source_sha256": {
+    "models.py": "61153716821e70ba666c2285dc24f0bc0925b338eda3fec3459af539ae52c147",
+    "protocol.py": "c22cbeb14057e6a3054631c9dba18218a98e52aa7347af556d575ce0560ad95a",
+    "train.py": "65f606c13ede28736a2cb17e9d047642b0fb5880a4c57cea143bcd11b9444e26",
+    "launch.py": "7aface02f524eb30bb6152ff921f1b3f55c0813b123d032188e3a180168a5ddb",
+    "audit.py": "d5130f9ac277b13100fbce29d285d851d2a70a50ab557f32c4717db54150e93d",
+    "test_models.py": "c007327b0787c66bc0b7031dbe0c269a15f96d3ae8acc5593726675a2ad6064f",
+    "diagnostics.py": "d9a2e0b164951fa35515e26bc926775bdec5b68e5ca2fa3ebc0342701267f426",
+    "finish.py": "91047e1dd08471c6d227ca1c6498648e0707b89f5b64c5fef28ce2dd50527375"
+  },
+  "gpu": "NVIDIA RTX 6000 Ada Generation",
+  "n_patients": 721,
+  "n_events": 251,
+  "ct_groups": {
+    "shape": 6,
+    "firstorder": 89,
+    "glcm": 101,
+    "glrlm": 38,
+    "glszm": 79,
+    "gldm": 70,
+    "ngtdm": 30
+  },
+  "parallel_workers": 10,
+  "new_fits": 10,
+  "reused_folds": 5,
+  "settings": {
+    "B": {
+      "topk": 4,
+      "alignment_weight": 0.1
+    },
+    "C": {
+      "topk": 4,
+      "alignment_weight": 0.1
+    }
+  },
+  "shared_model_sha256": "d38662ecc82d88333c1b500a77660248b6fa30f43315df54eea5c677054538a8"
+}
