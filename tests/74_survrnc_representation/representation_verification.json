@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "models": 20,
+  "frozen_probe_outer_fits": 20,
+  "inner_candidate_fits": 300,
+  "feature_model_risks_replayed": true,
+  "ridge_alphas": [
+    1.0,
+    10.0,
+    100.0,
+    1000.0,
+    10000.0
+  ],
+  "selection": "three-fold event-stratified within Outer Train; conditional on learned features",
+  "limitation": "encoder learned from full Outer Train and checkpoint selected on Outer Val; not strictly nested encoder evaluation"
+}

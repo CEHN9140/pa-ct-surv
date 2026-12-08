@@ -1,0 +1,19 @@
+{
+  "repository": "https://github.com/numanai/SurvRNC",
+  "revision": "67429760c99bc707baf8b57f30fe125a56e11a5b",
+  "paper": "https://papers.miccai.org/miccai-2024/paper/3191_paper.pdf",
+  "loss": "ProgRnCLoss",
+  "temperature": 2,
+  "uncertain_weight": 0.5,
+  "vendor_sha256": "fd0317a8ceadc1554df2e797685580a62ca3da37e245a241c0c78d809b90644d",
+  "deviations": [
+    "single-view patient features without augmentation",
+    "paper anchor-based denominator instead of official candidate-submatrix denominator",
+    "include positive term in denominator",
+    "fully observed distance ties use >= from Eq1",
+    "logsumexp numerical stability and zero-valid safety",
+    "paper average across all nonself positives; official averages only rows/anchors with comparators"
+  ],
+  "inherited_censor_case_table": true,
+  "guard": "Official main.py requires >2 events; retained at risk-batch level"
+}
