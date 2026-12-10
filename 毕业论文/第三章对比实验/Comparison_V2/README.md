@@ -4,6 +4,8 @@
 - [02 融合策略对比](02_融合策略对比/report.md)复用七种已完成的 Cox-only 融合策略，统一实验名称。
 - [03 CT 生存模型对比](03_CT生存模型对比/report.md)在原 pact_v8 五折重跑六类传统模型，复用两组已锁定的 GPU 神经模型。
 
+- [03 实验三扩展与官方默认配置结果](03_CT生存模型对比/官方默认配置/report.md)汇总三类 CT 对照的五折性能、参数或节点数量、权重与推理包大小及设备计时。
+
 ## CUDA 适配与来源
 
 - Ridge-Cox 使用 Breslow Cox 部分似然与 L2 惩罚。LASSO 和 Elastic-Net 使用相同部分似然与固定比例的 L1／L2 惩罚，每条路径用 30 个 alpha 和带回溯的近端梯度拟合。使用固定 Torch CUDA 求解器，不调用 scikit-survival 的 CPU 优化器。 [CoxPH 源码](https://github.com/sebp/scikit-survival/blob/v0.25.0/sksurv/linear_model/coxph.py) · [Coxnet 源码](https://github.com/sebp/scikit-survival/blob/v0.25.0/sksurv/linear_model/coxnet.py)
