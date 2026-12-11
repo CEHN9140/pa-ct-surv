@@ -1,0 +1,58 @@
+adaptation: PyTorch; Adam; mini-batches/merged tail; Breslow ties; validation C-index
+  selection
+alpha_kd: 10.0
+batch_size: 32
+checkpoint_root: /home/gly001/cqj/pa_ct_surv/毕业论文/第三章消融实验/原始风险教师来源/B/模型与配置
+cohort_csv: /home/gly001/cqj/pa_ct_surv/data/pact_v8/eagle_top25/all_label_roi64.csv
+cohort_sha256: 3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72
+device: cuda
+distill_mode: listwise_kd
+dropout: 0.25
+feature_file: /home/gly001/cqj/data/lung_cancer/ct/radiomics/features_filtered.csv
+feature_sha256: 03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492
+gpu_name: NVIDIA RTX 6000 Ada Generation
+hidden_dims:
+- 128
+- 64
+initialization: new DeepSurv parameters
+intensity_note: No extra clipping or normalization; upstream HU provenance is unknown
+kd_only: false
+kd_target: same-fold original teacher training log-risk keyed by CT patient ID
+kd_temperature: 8.0
+lr: 0.0001
+model: radiomics_student
+n_events: 251
+n_features: 413
+n_patients: 721
+num_epochs: 30
+official_source: https://github.com/jaredleekatzman/DeepSurv/blob/master/deepsurv/deep_surv.py
+patience: 10
+protocol: saved five-fold CV; validation C-index selects checkpoint; not nested CV
+results_root: /home/gly001/cqj/pa_ct_surv/毕业论文/第三章消融实验/原始风险教师来源/B/结果
+seed: 123
+survival_loss: cox
+teacher_results: /home/gly001/cqj/pa_ct_surv/毕业论文/02_单模态CT/结果
+teacher_source: /home/gly001/cqj/pa_ct_surv/毕业论文/02_单模态CT/结果
+teacher_train_prediction_sha256:
+  '0': b443b82f4fcc0f48e8e3a22d320d3420df733fbfe1a1829c184a0001f0721f18
+  '1': fa60fb5a8115638be525a223242b52e38d7b2cefa71e4af777a52210cb81db48
+  '2': 0d4a252f1552bdb76661f2c02ee59050e365951e97b8e5607bdb2f35b3d2b03c
+  '3': 7042eabdc97504942018743e40cc9880c4fe3150270e814c80665a46817eea0b
+  '4': 5ed3ab159f09cdbee6c23776279e10dfdad70fc82fdd9276c55e33a258a5398a
+teacher_train_risk_sd:
+  '0': 0.8365011014477848
+  '1': 1.0216422594435646
+  '2': 1.055151839532957
+  '3': 1.1527417137485938
+  '4': 0.9432160296250763
+training_objective: Cox + 10 * listwise KD (T=8, T^2 scaling)
+validation_note: Prefiltered whole-CT-cohort X; exploratory evaluation; train-only
+  Z-score
+versions:
+  joblib: 1.5.0
+  numpy: 1.26.4
+  pandas: 2.2.2
+  scikit-learn: 1.6.1
+  scikit-survival: 0.25.0
+  torch: 2.6.0+cu118
+weight_decay: 0.0005
