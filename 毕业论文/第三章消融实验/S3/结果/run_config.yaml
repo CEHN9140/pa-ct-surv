@@ -1,0 +1,44 @@
+adaptation: PyTorch; Adam; mini-batches/merged tail; Breslow ties; validation C-index
+  selection
+alpha_kd: 10.0
+batch_size: 32
+checkpoint_root: 毕业论文/第三章消融实验/S3/模型与配置
+cohort_csv: data/pact_v8/eagle_top25/all_label_roi64.csv
+cohort_sha256: 3af350dc69231af78c2605b127692e3cf8199d3f70cb7f0d1d61899df6b1dc72
+device: cuda
+distill_mode: listwise_kd
+dropout: 0.25
+feature_file: /home/gly001/cqj/data/lung_cancer/ct/radiomics/features_filtered.csv
+feature_sha256: 03daae0b9f90578a870528de128a821ebdd6226c70e8541b46aa00d8c1835492
+hidden_dims:
+- 128
+- 64
+initialization: new DeepSurv parameters
+intensity_note: No extra clipping or normalization; upstream HU provenance is unknown
+kd_only: false
+kd_target: same-fold frozen teacher fused training log-risk, keyed by case_id
+kd_temperature: 8.0
+lr: 0.0001
+model: radiomics_student
+n_events: 251
+n_features: 413
+n_patients: 721
+num_epochs: 30
+official_source: https://github.com/jaredleekatzman/DeepSurv/blob/master/deepsurv/deep_surv.py
+patience: 10
+protocol: saved five-fold CV; validation C-index selects checkpoint; not nested CV
+results_root: 毕业论文/第三章消融实验/S3/结果
+seed: 123
+survival_loss: cox
+teacher_results: tests/54_gpu_pamt_temperature_sweep/results/pamt_0
+training_objective: Cox + 10 * listwise KD (T=8, T^2 scaling)
+validation_note: Prefiltered whole-CT-cohort X; exploratory evaluation; train-only
+  Z-score
+versions:
+  joblib: 1.5.0
+  numpy: 1.26.0
+  pandas: 2.2.2
+  scikit-learn: 1.6.1
+  scikit-survival: 0.25.0
+  torch: 2.6.0+cu118
+weight_decay: 0.0005
